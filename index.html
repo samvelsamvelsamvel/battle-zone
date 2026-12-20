@@ -673,6 +673,10 @@ summary:active{color:var(--lav)}
 .ico-upi{background:linear-gradient(135deg,var(--lav),var(--primary));color:#fff;font-size:.72rem}
 .pay-summary{margin-top:24px;padding:16px 20px;background:rgba(9,6,18,.6);border:1px dashed var(--lav);font-weight:600;color:var(--muted)}
 .pay-summary b{color:#fff}
+.pay-upi{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 18px;background:rgba(75,0,130,.35);border:1px solid var(--line)}
+.pay-upi small{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--lav);width:100%}
+.pay-upi code{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:clamp(.95rem,3.6vw,1.15rem);font-weight:800;letter-spacing:.04em;color:#fff;overflow-wrap:anywhere;flex:1 1 auto}
+.pay-upi .copy-btn{flex:none}
 .pay-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
 .pay-actions .btn{flex:1 1 240px}
 .pay-note{color:var(--dim);font-size:.94rem;margin-top:14px;font-weight:600}
@@ -825,7 +829,7 @@ summary:active{color:var(--lav)}
         <p>Google Pay, PhonePe, Paytm and more — pick your tournament, choose your payment app, and lock your squad slot.</p>
         <ol class="pay-steps">
           <li><b>1</b><span>Pick your <b>tournament</b> and entry fee</span></li>
-          <li><b>2</b><span>Choose your <b>payment app</b></span></li>
+          <li><b>2</b><span>Choose your <b>payment app</b> and tap <b>Pay</b> — the amount and UPI ID fill in automatically</span></li>
           <li><b>3</b><span>Send the payment screenshot on <b>Instagram</b> to confirm your slot</span></li>
         </ol>
       </div>
@@ -835,11 +839,16 @@ summary:active{color:var(--lav)}
         <p class="pay-label" id="payAppLabel">2 · Choose payment app</p>
         <div class="pay-apps" id="payApps" role="group" aria-labelledby="payAppLabel"></div>
         <p class="pay-summary" id="paySummary" aria-live="polite"></p>
+        <div class="pay-upi">
+          <small>Pay to this UPI ID</small>
+          <code id="payUpiId">gajenthiranpaul99@oksbi</code>
+          <button class="btn btn-ghost copy-btn" type="button" id="payCopyUpi">Copy UPI ID</button>
+        </div>
         <div class="pay-actions">
-          <a class="btn btn-primary" id="payCta" href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">Get Payment Details</a>
+          <a class="btn btn-primary" id="payCta" href="upi://pay?pa=gajenthiranpaul99%40oksbi&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR&amp;tn=Squad%20Showdown%20entry%20fee">Pay ₹30 with Google Pay</a>
           <button class="btn btn-ghost" type="button" id="payCopyMsg">Copy Payment Message</button>
         </div>
-        <p class="pay-note" id="payNote">DM <a href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">@_satoru_kaiser_mr_y__</a> on Instagram for the payment details, pay your entry fee, then send the screenshot with your squad name to confirm the slot.</p>
+        <p class="pay-note" id="payNote">Tap Pay to open your app with the amount filled in, or copy the UPI ID and pay manually. After paying, send the payment screenshot with your squad name to <a href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">@_satoru_kaiser_mr_y__</a> on Instagram to confirm your slot.</p>
       </div>
     </div>
   </div>
@@ -952,7 +961,7 @@ summary:active{color:var(--lav)}
   <div class="faq reveal">
     <h3 class="title">Quick <span class="grad-text">Answers</span></h3>
     <details><summary>How do I join a tournament?</summary><p>Pick a tournament above — entry is ₹20 to ₹30 per squad with a ₹100 to ₹150 prize pool — tap Register Squad — it takes you straight to the registration form with your tournament already selected. Fill in your in-game name and Free Fire Game ID (UID), tap Register, then copy the registration message and send it to @_satoru_kaiser_mr_y__ on Instagram. Your slot is confirmed once we reply. Share your squad code with your teammates so everyone registers under the same team.</p></details>
-    <details><summary>How do I pay the entry fee?</summary><p>Tap Pay Entry on any tournament, choose your payment app — Google Pay, PhonePe, Paytm, BHIM UPI, Amazon Pay, WhatsApp Pay, FamPay or any other UPI app — then DM @_satoru_kaiser_mr_y__ on Instagram for the payment details. After paying, send the payment screenshot with your squad name to confirm your slot.</p></details>
+    <details><summary>How do I pay the entry fee?</summary><p>Tap Pay Entry on any tournament, choose your payment app — Google Pay, PhonePe, Paytm, BHIM UPI, Amazon Pay, WhatsApp Pay, FamPay or any other UPI app — then tap the Pay button. Your app opens with the entry amount and our UPI ID (gajenthiranpaul99@oksbi) already filled in; just confirm with your UPI PIN. You can also copy the UPI ID and pay manually. After paying, send the payment screenshot with your squad name to @_satoru_kaiser_mr_y__ on Instagram to confirm your slot.</p></details>
     <details><summary>Where is my Game ID?</summary><p>Open Free Fire, tap your profile banner at the top-left of the lobby, and copy the UID number shown under your in-game name. Paste that number into the Game ID field when you create your player card — that is how we find and invite you to the custom room.</p></details>
     <details><summary>BR or CS — which mode should I play?</summary><p>BR (Battle Royale) is the full 50-player drop on Kalahari or Purgatory — best for squad strategy and ranked pushes. CS (Clash Squad) is fast 4v4 rounds — best for pure aim practice and quick matches.</p></details>
     <details><summary>Kalahari or Purgatory — which map is easier?</summary><p>Purgatory's green hills, river and bridges reward patient rotations. Kalahari's open red desert and high ridges reward snipers and smart vehicle play. Beginners usually find Purgatory friendlier.</p></details>
@@ -1508,13 +1517,12 @@ requestAnimationFrame(loop);
 
 <script>
 /* ===== payment methods: tournament + UPI app picker =====
-   To switch on direct in-app payments, put the real UPI ID below
-   (for example "name@okhdfcbank"). Until then, the pay button sends
-   players to the Instagram contact already listed on this page to
-   get the payment details — no payment is faked. */
+   Direct in-app payments are ON: the Pay button opens the player's
+   chosen UPI app with the entry amount and UPI_ID below pre-filled.
+   The same ID is shown on the page with a copy button for manual pay. */
 (function(){
 "use strict";
-var UPI_ID="";
+var UPI_ID="gajenthiranpaul99@oksbi";
 var PAYEE_NAME="BATTLE ZONE";
 var IG_URL="https://www.instagram.com/_satoru_kaiser_mr_y__/";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1571,7 +1579,7 @@ function render(){
     cta.href=a.scheme+q;
     cta.removeAttribute("target");cta.removeAttribute("rel");
     cta.textContent="Pay ₹"+t.entry+" with "+a.name;
-    $("#payNote").innerHTML='After paying, send the payment screenshot with your squad name to <a href="'+IG_URL+'" target="_blank" rel="noopener">@_satoru_kaiser_mr_y__</a> on Instagram to confirm your slot.';
+    $("#payNote").innerHTML='Tap Pay to open '+a.name+' with ₹'+t.entry+' filled in, or copy the UPI ID above and pay manually. After paying, send the payment screenshot with your squad name to <a href="'+IG_URL+'" target="_blank" rel="noopener">@_satoru_kaiser_mr_y__</a> on Instagram to confirm your slot.';
   }else{
     cta.href=IG_URL;cta.target="_blank";cta.rel="noopener";
     cta.textContent="Get Payment Details on Instagram";
@@ -1593,19 +1601,25 @@ $$("[data-pay-tour]").forEach(function(b){
     toast(PAY_TOURS[selTour].name+" — ₹"+PAY_TOURS[selTour].entry+" entry · choose your payment app");
   });
 });
-$("#payCopyMsg").addEventListener("click",function(){
-  var t=PAY_TOURS[selTour],a=PAY_APPS[selApp];
-  var msg="Hi! I want to join "+t.name+" (₹"+t.entry+" entry fee). I'll pay via "+a.name+". Please share the payment details.";
-  function done(){toast("Payment message copied — paste it in the Instagram DM")}
+function copyText(text,doneMsg){
+  function done(){toast(doneMsg)}
   function fallback(){
-    var ta=document.createElement("textarea");ta.value=msg;ta.setAttribute("readonly","");
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
     ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
     ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(err){}
     document.body.removeChild(ta);
-    if(ok)done();else toast(msg);
+    if(ok)done();else toast(text);
   }
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done,fallback)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}
   else fallback();
+}
+$("#payCopyUpi").addEventListener("click",function(){
+  copyText(UPI_ID,"UPI ID copied — paste it in your payment app");
+});
+$("#payCopyMsg").addEventListener("click",function(){
+  var t=PAY_TOURS[selTour],a=PAY_APPS[selApp];
+  var msg="Hi! I paid ₹"+t.entry+" for "+t.name+" via "+a.name+" to "+UPI_ID+". My squad name is: ____. Please confirm my slot. (Screenshot attached)";
+  copyText(msg,"Payment message copied — paste it in the Instagram DM");
 });
 render();
 })();
