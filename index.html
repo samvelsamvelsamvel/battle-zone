@@ -881,6 +881,20 @@ details[open] summary::after{transform:none}
 @media(min-width:720px){.bz-modal{align-items:center}}
 @media(max-width:560px){.bz-summary{grid-template-columns:1fr 1fr}.bz-decide{grid-template-columns:1fr}.bz-sheet{padding:24px 16px}}
 
+.bz-approve{margin-top:34px;padding:30px 20px}
+.bz-approve[hidden]{display:none}
+.bz-approve h3{font-size:clamp(1.5rem,6vw,2.2rem);text-transform:uppercase;margin:10px 0}
+.bz-approve .field input{font-size:1.25rem;padding:18px 16px;text-align:center;letter-spacing:.08em}
+.bz-approve-open{width:100%;justify-content:center;text-align:center;font-size:1.15rem;padding:18px}
+.bz-approve .bz-admin-card{margin-top:8px;padding:20px 16px}
+.bz-approve .bz-decide button{padding:24px 14px;font-size:1.3rem;min-height:76px}
+.bz-approve-result{text-align:center;padding:34px 12px}
+.bz-approve-result .big{font-size:4rem;line-height:1}
+.bz-approve-result h4{font-size:clamp(1.5rem,6vw,2.2rem);text-transform:uppercase;margin:14px 0 8px}
+.bz-approve-result p{color:var(--muted);font-weight:700}
+.bz-approve-result .btn{margin-top:18px}
+@media(max-width:560px){.bz-approve .bz-decide{grid-template-columns:1fr 1fr}.bz-approve .bz-decide button{font-size:1.05rem;padding:20px 8px}}
+
 /* ===== payment fallback: copy UPI + QR (iPhone-safe) ===== */
 .pay-fallback{margin-top:14px;padding:16px 18px;background:rgba(9,6,18,.6);border:1px solid rgba(255,211,77,.55)}
 .pay-fallback-title{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffd34d;margin:0 0 8px}
@@ -1309,6 +1323,25 @@ details[open] summary::after{transform:none}
       <div id="bzAdminPending"></div>
       <h4 style="margin-top:28px;text-transform:uppercase">Recent confirmed / rejected</h4>
       <div id="bzAdminRecent"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ORGANISER ONE-TAP APPROVAL -->
+<section id="approve"><div class="wrap">
+  <div class="bz-approve glass" id="approvePanel" hidden>
+    <span class="eyebrow">BATTLE ZONE · Organiser</span>
+    <h3>Approve Registration</h3>
+    <div id="bzApproveLogin">
+      <p style="color:var(--muted);font-weight:700">Enter organiser code to see this squad and payment screenshot.</p>
+      <div class="field"><label for="bzApproveCode">Organiser Code</label>
+        <input id="bzApproveCode" type="password" autocomplete="current-password" placeholder="Enter organiser code"></div>
+      <p class="bz-msg" id="bzApproveMsg" role="alert"></p>
+      <div class="bz-actions"><button class="btn btn-primary bz-approve-open" type="button" id="bzApproveUnlock">Open</button></div>
+    </div>
+    <div id="bzApproveMain" hidden>
+      <p class="bz-msg" id="bzApproveListMsg" role="alert"></p>
+      <div id="bzApproveCard"></div>
     </div>
   </div>
 </div></section>
@@ -2278,7 +2311,8 @@ function updateWhatsAppNotify(){
     "Payment App: "+(mine.payment_app||"UPI"),
     "Registration ID: "+String(mine.id||"").slice(0,8),
     "",
-    "Please verify payment screenshot in Organiser page and tap Continue or Reject."
+    "👉 Approve here: https://battle-zone-wine.vercel.app/#approve/"+String(mine.id||""),
+    "Tap the link, check the payment screenshot, then tap Yes, Continue or Reject."
   ];
   a.href="https://wa.me/917200397278?text="+encodeURIComponent(lines.join("\n"));
 }
@@ -2445,7 +2479,7 @@ $("#bzTryAgain").addEventListener("click",function(){
 
 /* restore on reopen */
 mine=loadMine();
-if(mine&&mine.id&&mine.token){
+if(mine&&mine.id&&mine.token&&location.hash.indexOf("#approve/")!==0){
   if(mine.stage==="payment"){
     if(mine.expires_at&&new Date(mine.expires_at).getTime()>Date.now()){
       fillSummary();openModal();startHold();
@@ -2549,6 +2583,96 @@ $("#bzAdminUnlock").addEventListener("click",function(){
 $("#bzAdminCode").addEventListener("keydown",function(e){if(e.key==="Enter")$("#bzAdminUnlock").click()});
 $("#bzAdminRefresh").addEventListener("click",function(){loadAdmin();loadSlots(false)});
 $("#bzAdminLock").addEventListener("click",function(){lockAdmin();toast("Organiser panel locked")});
+
+/* ---------- organiser one-tap approval (#approve/<id>) ---------- */
+var approveId="";
+function approveRoute(){
+  var m=location.hash.match(/^#approve\/(.+)$/);
+  if(!m)return;
+  approveId=decodeURIComponent(m[1]);
+  var p=$("#approvePanel");if(!p)return;
+  p.hidden=false;
+  closeModal();
+  setTimeout(function(){p.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  if(adminCode){
+    $("#bzApproveLogin").hidden=true;$("#bzApproveMain").hidden=false;
+    loadApprove();
+  }else{
+    $("#bzApproveLogin").hidden=false;$("#bzApproveMain").hidden=true;
+    var inp=$("#bzApproveCode");if(inp)setTimeout(function(){inp.focus()},350);
+  }
+}
+addEventListener("hashchange",approveRoute);
+
+function approveResult(approved,r){
+  var t=r?(TOURS[r.tournament]||{name:r.tournament}):null;
+  $("#bzApproveCard").innerHTML=
+    '<div class="bz-approve-result"><div class="big">'+(approved?"✅":"❌")+'</div>'+
+    '<h4>'+(approved?"Slot Registered 🔒":"Slot Rejected")+'</h4>'+
+    '<p>'+(r?esc(r.squad_name)+" · Slot "+slotPad(r.slot)+" · "+esc(t.name):"")+'</p>'+
+    '<p>'+(approved?"This slot is now locked for everyone on the link.":"The slot is free again for another squad.")+'</p>'+
+    '<a class="btn btn-primary" href="https://battle-zone-wine.vercel.app">Back to BATTLE ZONE</a></div>';
+}
+function renderApprove(rows){
+  rows=rows||[];
+  var r=null;
+  for(var i=0;i<rows.length;i++){if(String(rows[i].id)===String(approveId)){r=rows[i];break}}
+  var msg=$("#bzApproveListMsg");msg.className="bz-msg";msg.textContent="";
+  if(!r){
+    $("#bzApproveCard").innerHTML='<div class="bz-approve-result"><div class="big">🔍</div><h4>Not Found</h4><p>This registration is not waiting anymore, or the link is old. Check the full Organiser list.</p><a class="btn btn-primary" href="#admin">Open Organiser List</a></div>';
+    return;
+  }
+  if(r.status==="confirmed"){approveResult(true,r);return}
+  if(r.status==="rejected"){approveResult(false,r);return}
+  $("#bzApproveCard").innerHTML=adminCard(r,true);
+  $$("#bzApproveCard [data-decide]").forEach(function(b){
+    b.addEventListener("click",function(){decideApprove(b,r)});
+  });
+}
+function loadApprove(rows){
+  var msg=$("#bzApproveListMsg");
+  if(rows){renderApprove(rows);return Promise.resolve()}
+  msg.className="bz-msg";msg.textContent="Loading this registration…";
+  return rpc("bz_admin_list",{p_code:adminCode}).then(function(r){renderApprove(r)})
+  .catch(function(err){
+    msg.className="bz-msg err";msg.textContent=friendly(err);
+    if(String(err&&err.message).indexOf("BZ_BAD_CODE")>-1){
+      adminCode="";try{sessionStorage.removeItem("bz_admin_code")}catch(e){}
+      $("#bzApproveMain").hidden=true;$("#bzApproveLogin").hidden=false;
+      var m2=$("#bzApproveMsg");m2.className="bz-msg err";m2.textContent="Wrong organiser code. Try again.";
+    }
+  });
+}
+function decideApprove(btn,r){
+  var approve=btn.getAttribute("data-decide")==="1";
+  $$("#bzApproveCard [data-decide]").forEach(function(b){b.disabled=true});
+  btn.textContent=approve?"Confirming…":"Rejecting…";
+  rpc("bz_admin_decide",{p_code:adminCode,p_id:r.id,p_approve:approve})
+  .then(function(){
+    toast(approve?"✅ Slot confirmed — Registered 🔒":"❌ Registration rejected, slot released");
+    approveResult(approve,r);loadSlots(false);
+  }).catch(function(err){
+    var msg=$("#bzApproveListMsg");msg.className="bz-msg err";msg.textContent=friendly(err);
+    loadApprove();
+  });
+}
+var approveUnlock=$("#bzApproveUnlock");
+if(approveUnlock)approveUnlock.addEventListener("click",function(){
+  var code=$("#bzApproveCode").value.trim(),msg=$("#bzApproveMsg");
+  if(!code){msg.className="bz-msg err";msg.textContent="Enter the organiser code.";return}
+  var btn=this;btn.disabled=true;btn.textContent="Checking…";
+  rpc("bz_admin_list",{p_code:code}).then(function(rows){
+    adminCode=code;try{sessionStorage.setItem("bz_admin_code",code)}catch(e){}
+    msg.textContent="";$("#bzApproveLogin").hidden=true;$("#bzApproveMain").hidden=false;
+    loadApprove(rows);
+  }).catch(function(err){
+    msg.className="bz-msg err";
+    msg.textContent=String(err&&err.message).indexOf("BZ_BAD_CODE")>-1?"Wrong organiser code. Try again.":friendly(err);
+  }).then(function(){btn.disabled=false;btn.textContent="Open"});
+});
+var approveCodeInp=$("#bzApproveCode");
+if(approveCodeInp)approveCodeInp.addEventListener("keydown",function(e){if(e.key==="Enter")$("#bzApproveUnlock").click()});
+approveRoute();
 })();
 </script>
 <script>window.__IMGRESOLVE=function(){document.querySelectorAll("img,link").forEach(function(i){["src","srcset","href","imagesrcset"].forEach(function(a){var v=i.getAttribute(a);if(v&&v.indexOf("__IMG")>-1)i.setAttribute(a,v.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||_}))})})};window.__IMGRESOLVE();var __bzT=null;new MutationObserver(function(){if(__bzT)return;__bzT=setTimeout(function(){__bzT=null;window.__IMGRESOLVE()},60)}).observe(document.body,{childList:true,subtree:true});</script></body>
