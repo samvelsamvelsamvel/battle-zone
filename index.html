@@ -923,7 +923,7 @@ details[open] summary::after{transform:none}
       BATTLE&nbsp;<span>ZONE</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#news">News</a><a href="#maps">BR Maps &amp; Modes</a><a href="#tournaments">Tournaments</a><a href="#leaderboard">Leaderboard</a>
+      <a href="#tournaments">Tournaments</a><a href="#slots">Slots</a><a href="#register">Register &amp; Pay</a><a href="#maps">BR Maps</a><a href="#leaderboard">Leaderboard</a><a href="#news">News</a>
       <a class="btn btn-primary nav-cta" href="#joinForm">Register Squad</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span><i></i><i></i><i></i></span></button>
@@ -942,7 +942,7 @@ details[open] summary::after{transform:none}
     <p class="lead">The home of fearless squads. Two clear modes only — BR on Kalahari, Purgatory &amp; Bermuda, plus CS Custom Headshot: 15 rounds, first to 8 wins.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#tournaments">Enter Tournament</a>
-      <a class="btn btn-ghost" href="#maps">Explore BR Maps</a>
+      <a class="btn btn-ghost" href="#slots">Check Live Slots</a>
     </div>
     <div class="hero-stats">
       <div class="stat glass"><b><span data-count="50">0</span><em>+</em></b><small>Players per match</small></div>
@@ -956,63 +956,6 @@ details[open] summary::after{transform:none}
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
-<!-- NEWS -->
-<section id="news"><div class="wrap">
-  <div class="sec-head reveal"><span class="eyebrow">Intel Feed</span>
-    <h2>News &amp; <span class="grad-text">Updates</span></h2>
-    <p>Patch notes, events and esports headlines — everything moving in the zone, filtered your way.</p></div>
-  <div class="chips reveal" role="group" aria-label="Filter news">
-    <button class="chip active" data-news="all">All Intel</button>
-    <button class="chip" data-news="update">Updates</button>
-    <button class="chip" data-news="event">Events</button>
-    <button class="chip" data-news="esports">Esports</button>
-  </div>
-  <div class="news-grid" id="newsGrid"></div>
-</div></section>
-
-
-
-
-<!-- MAPS -->
-<section id="maps"><div class="wrap">
-  <div class="sec-head reveal"><span class="eyebrow">Esports · BR Maps Only</span>
-    <h2>BR Maps — Kalahari, Purgatory &amp; <span class="grad-text">Bermuda</span></h2>
-    <p>Our BR maps are Kalahari, Purgatory and Bermuda only — no other maps. Switch between the three, tap a glowing hotspot and scout each landing zone.</p></div>
-  <div class="chips reveal" role="group" aria-label="Choose map">
-    <button class="chip active" data-map="kalahari">BR · Kalahari — Desert</button>
-    <button class="chip" data-map="purgatory">BR · Purgatory — Island</button>
-    <button class="chip" data-map="bermuda">BR · Bermuda — Classic</button>
-  </div>
-  <div class="map-layout">
-    <div class="map-box glass reveal">
-      <img id="mapImg" src="__IMG2__" width="640" height="640" loading="lazy" decoding="async" alt="Real top-down view of the Kalahari desert map with labelled locations like Refinery, Bayfront and Council Hall">
-      <div id="hotspots"></div>
-    </div>
-    <div class="map-info glass reveal">
-      <span class="eyebrow" id="zoneMap">Kalahari</span>
-      <h3 id="zoneName">Refinery</h3>
-      <p id="zoneDesc"></p>
-      <div class="loot-meter">
-        <div class="bar-row"><span>Loot</span><div class="bar"><i id="lootBar"></i></div><output id="lootVal"></output></div>
-        <div class="bar-row"><span>Danger</span><div class="bar"><i id="dangerBar"></i></div><output id="dangerVal"></output></div>
-        <div class="bar-row"><span>Vehicles</span><div class="bar"><i id="vehBar"></i></div><output id="vehVal"></output></div>
-      </div>
-      <p><b style="color:var(--lav)">Pro tip:</b> <span id="zoneTip"></span></p>
-      <h4 class="loc-title">All Locations</h4>
-      <div class="loc-tags" id="locTags"></div>
-    </div>
-  </div>
-  <div class="mode-grid">
-    <article class="mode-card glass reveal"><div class="num">01</div><h3>BR — Battle Royale</h3><p>50 players drop on Kalahari, Purgatory or Bermuda — our only three BR maps. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah.</p><small>BR Maps · Kalahari / Purgatory / Bermuda</small></article>
-    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only. Fast 4v4 rounds where only headshots count — pure aim decides every round.</p><small>15 Rounds • First to 8 Wins • Headshot Only</small></article>
-  </div>
-  <div class="drop-box glass reveal">
-    <div><h3>Can't decide where to drop in BR?</h3><p>Let fate pick your landing spot — Kalahari, Purgatory or Bermuda only.</p>
-    <p class="drop-result" id="dropResult" aria-live="polite">Ready when you are</p></div>
-    <button class="btn btn-primary" id="dropBtn" type="button">Random Drop</button>
-  </div>
-</div></section>
-
 <!-- TOURNAMENTS -->
 <section id="tournaments"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">Esports Arena</span>
@@ -1025,9 +968,9 @@ details[open] summary::after{transform:none}
   <div class="slot-panel glass reveal" id="slots">
     <div class="slot-head">
       <div>
-        <span class="eyebrow">Pick Your Colour</span>
-        <h3>12 Squad <span class="grad-text">Slots</span></h3>
-        <p>Live slots for the selected tournament. Open slots can be selected, yellow slots are pending payment/approval, and Registered 🔒 slots are locked. Tap an open slot, then register below.</p>
+        <span class="eyebrow">Live Slot Status</span>
+        <h3>Slot Confirmation — <span class="grad-text">Live</span></h3>
+        <p>Live slot confirmation for the selected tournament: <b>Open</b> slots can be selected, yellow <b>Pending</b> slots are being paid/checked, and <b>Registered 🔒</b> slots are confirmed and locked. Tap an open slot, then register and pay below.</p>
       </div>
       <p class="slot-count" id="slotCount"><b>12</b> Slots Open</p>
     </div>
@@ -1059,102 +1002,11 @@ details[open] summary::after{transform:none}
   </div>
 
   <!-- PAYMENT METHODS -->
-  <div class="pay-panel glass reveal" id="pay">
-    <div class="pay-layout">
-      <div class="pay-copy">
-        <span class="eyebrow">Payment Methods</span>
-        <h3>Pay Entry Fee <span class="grad-text">With Any UPI App</span></h3>
-        <p>Google Pay, PhonePe, Paytm and more — pick your tournament, choose your payment app, and lock your squad slot.</p>
-        <ol class="pay-steps">
-          <li><b>1</b><span>Pick your <b>tournament</b> and entry fee</span></li>
-          <li><b>2</b><span>Choose your <b>payment app</b> and tap <b>Pay</b> — the amount and UPI ID fill in automatically</span></li>
-          <li><b>3</b><span>Register your squad below, pay, and upload the <b>payment screenshot</b> on this page for organiser confirmation</span></li>
-        </ol>
-      </div>
-      <div>
-        <p class="pay-label" id="payTourLabel">1 · Choose tournament</p>
-        <div class="pay-tours" id="payTours" role="group" aria-labelledby="payTourLabel"></div>
-        <p class="pay-label" id="payAppLabel">2 · Choose payment app</p>
-        <div class="pay-apps" id="payApps" role="group" aria-labelledby="payAppLabel"></div>
-        <p class="pay-summary" id="paySummary" aria-live="polite"></p>
-        <div class="pay-upi">
-          <small>Pay to this UPI ID</small>
-          <code id="payUpiId">gajenthiranpaul99@oksbi</code>
-          <button class="btn btn-primary copy-btn" type="button" id="payCopyUpi">📋 Copy UPI ID</button>
-        </div>
-        <div class="pay-fallback">
-          <p class="pay-fallback-title">App not opening? Pay manually</p>
-          <p id="payManualText">Open any UPI app, pay <b>₹30</b> to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot after registering.</p>
-          <details class="qr-box"><summary>📷 Show QR to scan</summary>
-            <div class="qr-wrap"><canvas id="payQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
-            <p>Scan with any UPI app · Pay ₹<span id="payQrAmount">30</span> to BATTLE ZONE</p></div>
-          </details>
-        </div>
-        <div class="pay-actions">
-          <a class="btn btn-primary" id="payCta" href="upi://pay?pa=gajenthiranpaul99%40oksbi&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR&amp;tn=Squad%20Showdown%20entry%20fee">Pay ₹30 with Google Pay</a>
-          <a class="btn btn-ghost" id="payGeneric" href="upi://pay?pa=gajenthiranpaul99%40oksbi&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR">Open any UPI app</a>
-          <button class="btn btn-ghost" type="button" id="payCopyMsg">Copy Payment Message</button>
-        </div>
-        <p class="pay-note" id="payNote">Tap Pay to open your app with the amount filled in, or copy the UPI ID and pay manually. To lock a slot, register your squad below first — then pay and upload the payment screenshot on this page.</p>
-      </div>
-    </div>
-  </div>
-  <p class="lb-note">Entry fee is per squad / team. Register below to reserve your slot before the room fills.</p>
-</div></section>
-
-<!-- LEADERBOARD -->
-<section id="leaderboard"><div class="wrap">
-  <div class="sec-head reveal"><span class="eyebrow">Hall of Legends</span>
-    <h2>Player <span class="grad-text">Leaderboard</span></h2>
-    <p>A fresh season starts now — the board is empty and every top spot is open. Be the first name up here.</p></div>
-  <div class="podium" id="podium">
-    <div class="pod glass"><div class="rank">#2</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
-    <div class="pod glass first"><div class="rank">#1</div><h3>Open Slot</h3><p>First champion goes here</p><p class="pts">— PTS</p></div>
-    <div class="pod glass"><div class="rank">#3</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
-  </div>
-  <div class="lb-table glass reveal" id="lbTable">
-    <div class="lb-row head"><span>Rank</span><span>Player</span><span class="hide-m">Kills</span><span class="hide-m">Win Rate</span><span>Points</span></div>
-    <p class="lb-empty">Fresh season — no results yet. Win the first tournament and your name will be the first on this board.</p>
-  </div>
-  <p class="lb-note">New season just started. Standings will be added after the opening matches.</p>
-</div></section>
-
-<!-- COMMUNITY -->
-<section id="community"><div class="wrap">
-  <div class="sec-head reveal"><span class="eyebrow">Squad Up</span>
-    <h2>Gaming <span class="grad-text">Community</span></h2>
-    <p>Esports tournaments and custom rooms only. Your squad is waiting.</p></div>
-  <div class="guild-grid">
-    <article class="guild-card glass reveal">
-      <span class="role">Mentor ID</span>
-      <h3>BGG ROCKY 1M</h3>
-      <p>Your mentor in the zone — guidance for new players, gameplay tips and squad improvement.</p>
-      <div class="guild-spacer"></div>
-      <button class="btn btn-ghost" type="button" data-copy-id="BGG ROCKY 1M">Copy Mentor ID</button>
-    </article>
-    <article class="guild-card glass leader reveal">
-      <span class="role">Guild Leader ID</span>
-      <h3>BGG DEVIL 2M</h3>
-      <p>The guild leader — leads the squad, runs custom rooms and tournament teams.</p>
-      <div class="guild-spacer"></div>
-      <button class="btn btn-ghost" type="button" data-copy-id="BGG DEVIL 2M">Copy Leader ID</button>
-    </article>
-    <article class="guild-card glass contact reveal">
-      <span class="role">Contact on Instagram</span>
-      <h3>@_satoru_kaiser_mr_y__</h3>
-      <p>DM for tournament entry, custom room slots and joining the guild.</p>
-      <div class="guild-spacer"></div>
-      <a class="btn btn-primary" href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">Message on Instagram</a>
-    </article>
-  </div>
-  <div class="comm-grid">
-    <div class="comm-cards">
-      <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>Esports Tournaments</h3><p>BR Squad Showdown, CS Custom Headshot and Purgatory BR Room — ₹100–₹150 prize pool, entry ₹20–₹30. Register your squad and climb the leaderboard.</p></div></article>
-      <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#fff"/></svg></div>
-        <div><h3>Custom Rooms</h3><p>Custom lobbies — BR on Kalahari, Purgatory and Bermuda only, plus CS Custom Headshot rooms: 15 rounds, first to 8 wins, headshot only.</p></div></article>
-    </div>
-    <form class="join glass reveal" id="joinForm" novalidate>
+  <!-- REGISTER & PAY -->
+  <div class="sec-head reveal" id="register" style="margin-top:64px;scroll-margin-top:96px"><span class="eyebrow">Register &amp; Pay</span>
+    <h3 style="font-size:clamp(28px,4vw,40px)">Register Your Squad, <span class="grad-text">Then Pay</span></h3>
+    <p>Fill the form and tap Register Squad — your slot is held for 15 minutes. Next, pay the entry fee and upload the payment screenshot. The organiser confirms on WhatsApp: Yes, Continue locks your slot as Registered 🔒.</p></div>
+<form class="join glass reveal" id="joinForm" novalidate style="max-width:780px;margin-inline:auto">
       <h3>Register Your Squad</h3>
       <p>Pick your coloured slot, add your squad details and upload your squad logo.</p>
       <ol class="reg-steps">
@@ -1216,6 +1068,159 @@ details[open] summary::after{transform:none}
       <p class="form-err" id="formErr" role="alert"></p>
       <button class="btn btn-primary" type="submit" id="regSubmit" style="width:100%">Register Squad</button>
     </form>
+  <div class="pay-panel glass reveal" id="pay">
+    <div class="pay-layout">
+      <div class="pay-copy">
+        <span class="eyebrow">Payment Methods</span>
+        <h3>Pay Entry Fee <span class="grad-text">With Any UPI App</span></h3>
+        <p>Google Pay, PhonePe, Paytm and more — pick your tournament, choose your payment app, and lock your squad slot.</p>
+        <ol class="pay-steps">
+          <li><b>1</b><span>Pick your <b>tournament</b> and entry fee</span></li>
+          <li><b>2</b><span>Choose your <b>payment app</b> and tap <b>Pay</b> — the amount and UPI ID fill in automatically</span></li>
+          <li><b>3</b><span>Register your squad below, pay, and upload the <b>payment screenshot</b> on this page for organiser confirmation</span></li>
+        </ol>
+      </div>
+      <div>
+        <p class="pay-label" id="payTourLabel">1 · Choose tournament</p>
+        <div class="pay-tours" id="payTours" role="group" aria-labelledby="payTourLabel"></div>
+        <p class="pay-label" id="payAppLabel">2 · Choose payment app</p>
+        <div class="pay-apps" id="payApps" role="group" aria-labelledby="payAppLabel"></div>
+        <p class="pay-summary" id="paySummary" aria-live="polite"></p>
+        <div class="pay-upi">
+          <small>Pay to this UPI ID</small>
+          <code id="payUpiId">gajenthiranpaul99@oksbi</code>
+          <button class="btn btn-primary copy-btn" type="button" id="payCopyUpi">📋 Copy UPI ID</button>
+        </div>
+        <div class="pay-fallback">
+          <p class="pay-fallback-title">App not opening? Pay manually</p>
+          <p id="payManualText">Open any UPI app, pay <b>₹30</b> to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot after registering.</p>
+          <details class="qr-box"><summary>📷 Show QR to scan</summary>
+            <div class="qr-wrap"><canvas id="payQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
+            <p>Scan with any UPI app · Pay ₹<span id="payQrAmount">30</span> to BATTLE ZONE</p></div>
+          </details>
+        </div>
+        <div class="pay-actions">
+          <a class="btn btn-primary" id="payCta" href="upi://pay?pa=gajenthiranpaul99%40oksbi&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR&amp;tn=Squad%20Showdown%20entry%20fee">Pay ₹30 with Google Pay</a>
+          <a class="btn btn-ghost" id="payGeneric" href="upi://pay?pa=gajenthiranpaul99%40oksbi&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR">Open any UPI app</a>
+          <button class="btn btn-ghost" type="button" id="payCopyMsg">Copy Payment Message</button>
+        </div>
+        <p class="pay-note" id="payNote">Tap Pay to open your app with the amount filled in, or copy the UPI ID and pay manually. To lock a slot, register your squad above first — then pay and upload the payment screenshot on this page.</p>
+      </div>
+    </div>
+  </div>
+  <p class="lb-note">Entry fee is per squad / team. Register above to reserve your slot before the room fills.</p>
+</div></section>
+
+<!-- MAPS -->
+<section id="maps"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Esports · BR Maps Only</span>
+    <h2>BR Maps — Kalahari, Purgatory &amp; <span class="grad-text">Bermuda</span></h2>
+    <p>Our BR maps are Kalahari, Purgatory and Bermuda only — no other maps. Switch between the three, tap a glowing hotspot and scout each landing zone.</p></div>
+  <div class="chips reveal" role="group" aria-label="Choose map">
+    <button class="chip active" data-map="kalahari">BR · Kalahari — Desert</button>
+    <button class="chip" data-map="purgatory">BR · Purgatory — Island</button>
+    <button class="chip" data-map="bermuda">BR · Bermuda — Classic</button>
+  </div>
+  <div class="map-layout">
+    <div class="map-box glass reveal">
+      <img id="mapImg" src="__IMG2__" width="640" height="640" loading="lazy" decoding="async" alt="Real top-down view of the Kalahari desert map with labelled locations like Refinery, Bayfront and Council Hall">
+      <div id="hotspots"></div>
+    </div>
+    <div class="map-info glass reveal">
+      <span class="eyebrow" id="zoneMap">Kalahari</span>
+      <h3 id="zoneName">Refinery</h3>
+      <p id="zoneDesc"></p>
+      <div class="loot-meter">
+        <div class="bar-row"><span>Loot</span><div class="bar"><i id="lootBar"></i></div><output id="lootVal"></output></div>
+        <div class="bar-row"><span>Danger</span><div class="bar"><i id="dangerBar"></i></div><output id="dangerVal"></output></div>
+        <div class="bar-row"><span>Vehicles</span><div class="bar"><i id="vehBar"></i></div><output id="vehVal"></output></div>
+      </div>
+      <p><b style="color:var(--lav)">Pro tip:</b> <span id="zoneTip"></span></p>
+      <h4 class="loc-title">All Locations</h4>
+      <div class="loc-tags" id="locTags"></div>
+    </div>
+  </div>
+  <div class="mode-grid">
+    <article class="mode-card glass reveal"><div class="num">01</div><h3>BR — Battle Royale</h3><p>50 players drop on Kalahari, Purgatory or Bermuda — our only three BR maps. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah.</p><small>BR Maps · Kalahari / Purgatory / Bermuda</small></article>
+    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only. Fast 4v4 rounds where only headshots count — pure aim decides every round.</p><small>15 Rounds • First to 8 Wins • Headshot Only</small></article>
+  </div>
+  <div class="drop-box glass reveal">
+    <div><h3>Can't decide where to drop in BR?</h3><p>Let fate pick your landing spot — Kalahari, Purgatory or Bermuda only.</p>
+    <p class="drop-result" id="dropResult" aria-live="polite">Ready when you are</p></div>
+    <button class="btn btn-primary" id="dropBtn" type="button">Random Drop</button>
+  </div>
+</div></section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Hall of Legends</span>
+    <h2>Player <span class="grad-text">Leaderboard</span></h2>
+    <p>A fresh season starts now — the board is empty and every top spot is open. Be the first name up here.</p></div>
+  <div class="podium" id="podium">
+    <div class="pod glass"><div class="rank">#2</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
+    <div class="pod glass first"><div class="rank">#1</div><h3>Open Slot</h3><p>First champion goes here</p><p class="pts">— PTS</p></div>
+    <div class="pod glass"><div class="rank">#3</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
+  </div>
+  <div class="lb-table glass reveal" id="lbTable">
+    <div class="lb-row head"><span>Rank</span><span>Player</span><span class="hide-m">Kills</span><span class="hide-m">Win Rate</span><span>Points</span></div>
+    <p class="lb-empty">Fresh season — no results yet. Win the first tournament and your name will be the first on this board.</p>
+  </div>
+  <p class="lb-note">New season just started. Standings will be added after the opening matches.</p>
+</div></section>
+
+<!-- COMMUNITY -->
+<!-- NEWS -->
+<section id="news"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Intel Feed</span>
+    <h2>News &amp; <span class="grad-text">Updates</span></h2>
+    <p>Patch notes, events and esports headlines — everything moving in the zone, filtered your way.</p></div>
+  <div class="chips reveal" role="group" aria-label="Filter news">
+    <button class="chip active" data-news="all">All Intel</button>
+    <button class="chip" data-news="update">Updates</button>
+    <button class="chip" data-news="event">Events</button>
+    <button class="chip" data-news="esports">Esports</button>
+  </div>
+  <div class="news-grid" id="newsGrid"></div>
+</div></section>
+
+
+
+
+<section id="community"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Squad Up</span>
+    <h2>Gaming <span class="grad-text">Community</span></h2>
+    <p>Esports tournaments and custom rooms only. Your squad is waiting.</p></div>
+  <div class="guild-grid">
+    <article class="guild-card glass reveal">
+      <span class="role">Mentor ID</span>
+      <h3>BGG ROCKY 1M</h3>
+      <p>Your mentor in the zone — guidance for new players, gameplay tips and squad improvement.</p>
+      <div class="guild-spacer"></div>
+      <button class="btn btn-ghost" type="button" data-copy-id="BGG ROCKY 1M">Copy Mentor ID</button>
+    </article>
+    <article class="guild-card glass leader reveal">
+      <span class="role">Guild Leader ID</span>
+      <h3>BGG DEVIL 2M</h3>
+      <p>The guild leader — leads the squad, runs custom rooms and tournament teams.</p>
+      <div class="guild-spacer"></div>
+      <button class="btn btn-ghost" type="button" data-copy-id="BGG DEVIL 2M">Copy Leader ID</button>
+    </article>
+    <article class="guild-card glass contact reveal">
+      <span class="role">Contact on Instagram</span>
+      <h3>@_satoru_kaiser_mr_y__</h3>
+      <p>DM for tournament entry, custom room slots and joining the guild.</p>
+      <div class="guild-spacer"></div>
+      <a class="btn btn-primary" href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">Message on Instagram</a>
+    </article>
+  </div>
+  <div class="comm-grid" style="grid-template-columns:1fr">
+    <div class="comm-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-template-rows:none">
+      <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h3>Esports Tournaments</h3><p>BR Squad Showdown, CS Custom Headshot and Purgatory BR Room — ₹100–₹150 prize pool, entry ₹20–₹30. Register your squad and climb the leaderboard.</p></div></article>
+      <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#fff"/></svg></div>
+        <div><h3>Custom Rooms</h3><p>Custom lobbies — BR on Kalahari, Purgatory and Bermuda only, plus CS Custom Headshot rooms: 15 rounds, first to 8 wins, headshot only.</p></div></article>
+    </div>
+    
   </div>
 
   <div class="faq reveal">
@@ -1361,11 +1366,13 @@ details[open] summary::after{transform:none}
       <p class="foot-contact">Contact: <a href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">@_satoru_kaiser_mr_y__</a> on Instagram</p>
     </div>
     <nav aria-label="Explore"><h4>Explore</h4><ul>
-      <li><a href="#news">News &amp; Updates</a></li><li><a href="#maps">BR Maps — Kalahari, Purgatory &amp; Bermuda</a></li>
-      <li><a href="#tournaments">Tournaments</a></li><li><a href="#leaderboard">Leaderboard</a></li></ul></nav>
+      <li><a href="#tournaments">Tournaments</a></li><li><a href="#slots">Slot Confirmation — Live</a></li>
+      <li><a href="#register">Register &amp; Pay</a></li><li><a href="#maps">BR Maps — Kalahari, Purgatory &amp; Bermuda</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li><li><a href="#news">News &amp; Updates</a></li></ul></nav>
     <nav aria-label="Compete"><h4>Compete</h4><ul>
-      <li><a href="#tournaments">Tournaments</a></li><li><a href="#leaderboard">Leaderboard</a></li>
-      <li><a href="#community">Join the Community</a></li><li><a href="#maps">Random Drop</a></li></ul></nav>
+      <li><a href="#tournaments">Tournaments</a></li><li><a href="#slots">Live Slots</a></li>
+      <li><a href="#register">Register &amp; Pay</a></li><li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#community">Join the Community</a></li></ul></nav>
     <nav aria-label="Modes"><h4>Game Modes</h4><ul>
       <li><a href="#maps">BR — Battle Royale</a></li><li><a href="#tournaments">CS Custom Headshot</a></li>
       <li><a href="#maps">BR Map — Kalahari</a></li><li><a href="#maps">BR Map — Purgatory</a></li>
