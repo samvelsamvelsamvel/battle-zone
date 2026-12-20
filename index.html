@@ -50,6 +50,8 @@ section{padding:96px 0;position:relative}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 44px rgba(160,32,240,.85)}
 .btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:#fff;backdrop-filter:blur(8px)}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--lav);box-shadow:0 0 26px rgba(160,32,240,.4)}
+.btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border-color:rgba(37,211,102,.6);box-shadow:0 0 28px rgba(37,211,102,.45)}
+.btn-whatsapp:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(37,211,102,.7)}
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);clip-path:var(--clip)}
 .reveal{transform:translateY(16px);transition:transform .7s ease}
 .reveal.in{transform:none}
@@ -1276,6 +1278,7 @@ details[open] summary::after{transform:none}
       </div>
       <p class="bz-msg" id="bzWaitMsg" role="alert" style="text-align:center"></p>
       <div class="bz-actions">
+        <a class="btn btn-whatsapp" id="bzWhatsAppNotify" href="https://wa.me/917200397278" target="_blank" rel="noopener">💬 Notify Organiser on WhatsApp</a>
         <button class="btn btn-primary" type="button" id="bzCheckStatus">Check Status</button>
         <button class="btn btn-primary" type="button" id="bzTryAgain" hidden>Try Again</button>
         <a class="btn btn-ghost" href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">Message organiser on Instagram</a>
@@ -2258,7 +2261,26 @@ function fillSummary(){
   $("#bzSumSlot").textContent="Slot "+slotPad(mine.slot);$("#bzWaitSlot").textContent="Slot "+slotPad(mine.slot);
   $("#bzSumSquad").textContent=mine.squad||"—";$("#bzWaitSquad").textContent=mine.squad||"—";
   $("#bzSumAmount").textContent="₹"+mine.amount;$("#bzWaitAmount").textContent="₹"+mine.amount;
-  updatePayBtn();
+  updatePayBtn();updateWhatsAppNotify();
+}
+function updateWhatsAppNotify(){
+  var a=$("#bzWhatsAppNotify");if(!a||!mine)return;
+  var t=TOURS[mine.tournament]||{name:mine.tournament};
+  var lines=[
+    "🏆 BATTLE ZONE — New Registration",
+    "Tournament: "+t.name,
+    "Slot: Slot "+slotPad(mine.slot),
+    "Squad: "+(mine.squad||"—"),
+    "Leader: "+(mine.leader||"—"),
+    "Game UID/ID: "+(mine.uid||"—"),
+    "Phone: "+(mine.phone||"—"),
+    "Amount Paid: ₹"+mine.amount,
+    "Payment App: "+(mine.payment_app||"UPI"),
+    "Registration ID: "+String(mine.id||"").slice(0,8),
+    "",
+    "Please verify payment screenshot in Organiser page and tap Continue or Reject."
+  ];
+  a.href="https://wa.me/917200397278?text="+encodeURIComponent(lines.join("\n"));
 }
 function updatePayBtn(){
   if(!mine)return;
@@ -2330,7 +2352,8 @@ window.__bzCreate=function(data){
     var r=Array.isArray(rows)?rows[0]:rows;
     if(!r||!r.id)throw new Error("empty");
     mine={id:r.id,token:r.secret_token,tournament:data.tournament,slot:data.slot,
-      squad:data.squad,amount:r.amount,expires_at:r.expires_at,stage:"payment"};
+      squad:data.squad,leader:data.leader,uid:data.uid,phone:data.phone,
+      amount:r.amount,expires_at:r.expires_at,stage:"payment"};
     saveMine();shotData=null;$("#bzShot").value="";
     $("#bzShotPreview").classList.remove("show");$("#bzSubmitPay").disabled=true;
     var m=$("#bzPayMsg");m.className="bz-msg";m.textContent="";
@@ -2350,7 +2373,7 @@ $("#bzSubmitPay").addEventListener("click",function(){
   busy=true;var btn=this;btn.disabled=true;btn.textContent="Sending for confirmation…";
   rpc("bz_submit_payment",{p_id:mine.id,p_token:mine.token,p_app:$("#bzPayApp").value,p_screenshot:shotData})
   .then(function(){
-    mine.stage="waiting";saveMine();stopHold();
+    mine.stage="waiting";mine.payment_app=$("#bzPayApp").value;saveMine();stopHold();
     showWaiting("pending_approval");openModal();loadSlots(false);startStatusPoll();
   }).catch(function(err){
     var m=$("#bzPayMsg");m.className="bz-msg err";m.textContent=friendly(err);
@@ -2374,20 +2397,20 @@ $("#bzCancelReg").addEventListener("click",function(){
 /* waiting / status */
 function showWaiting(status){
   fillSummary();
-  var icon=$("#bzWaitIcon"),title=$("#bzWaitTitle"),text=$("#bzWaitText"),again=$("#bzTryAgain"),check=$("#bzCheckStatus");
-  again.hidden=true;check.hidden=false;
+  var icon=$("#bzWaitIcon"),title=$("#bzWaitTitle"),text=$("#bzWaitText"),again=$("#bzTryAgain"),check=$("#bzCheckStatus"),wa=$("#bzWhatsAppNotify");
+  again.hidden=true;check.hidden=false;if(wa)wa.hidden=false;updateWhatsAppNotify();
   if(status==="confirmed"){
     icon.textContent="✅";title.textContent="Slot Confirmed — Registered 🔒";
     text.textContent="Booyah! Your squad slot is confirmed and locked. See you in the room — keep your phone ready for the room ID.";
-    check.hidden=true;stopStatusPoll();
+    check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
   }else if(status==="rejected"){
     icon.textContent="❌";title.textContent="Slot Rejected";
     text.textContent="The organiser could not confirm this payment, so the slot was released. You can register again with a clear payment screenshot.";
-    again.hidden=false;check.hidden=true;stopStatusPoll();
+    again.hidden=false;check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
   }else if(status==="cancelled"||status==="expired"){
     icon.textContent="⏰";title.textContent=status==="cancelled"?"Registration Cancelled":"Hold Expired";
     text.textContent="This registration is no longer active and the slot is open. You can register again.";
-    again.hidden=false;check.hidden=true;stopStatusPoll();
+    again.hidden=false;check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
   }else{
     icon.textContent="⏳";title.textContent="Waiting for organiser confirmation";
     text.textContent="Your payment screenshot is with the organiser. This screen updates automatically every 20 seconds — you can also tap Check Status.";
@@ -2470,7 +2493,7 @@ function adminCard(r,pending){
     '<span>Phone<br><b>'+esc(r.phone)+'</b></span>'+
     '<span>Amount<br><b>₹'+esc(r.amount)+'</b></span>'+
     '<span>Paid via<br><b>'+esc(r.payment_app||"—")+'</b></span>'+
-    '<span>Registered<br><b>'+esc(when)+'</b></span></div>'+
+    '<span>Registered<br><b>'+esc(when)+'</b></span>'+'<span>Registration ID<br><b>'+esc(String(r.id).slice(0,8))+'</b></span></div>'+
     '<div class="bz-admin-imgs">'+logo+shot+'</div>'+
     (pending?'<div class="bz-decide"><button class="bz-yes" type="button" data-decide="1">✅ Yes, Continue</button><button class="bz-no" type="button" data-decide="0">❌ Reject</button></div>':"")+
     '</article>';
