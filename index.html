@@ -363,6 +363,11 @@ details[open] summary::after{transform:rotate(180deg)}
 .player-card p{color:var(--muted)}
 .field-hint{color:var(--muted);font-size:.94rem;margin-top:9px;line-height:1.45}
 .field-hint b{color:#fff}
+.uid-check{font-weight:700;font-size:.98rem;margin-top:9px;line-height:1.4}
+.uid-check.bad{color:#FF5D7E}
+.uid-check.good{color:#3DDC84}
+.field.uid-bad input{border-color:#ff5d7e;box-shadow:0 0 18px rgba(255,93,126,.5)}
+.field.uid-good input{border-color:#3DDC84;box-shadow:0 0 18px rgba(61,220,132,.45)}
 .id-row{margin-top:20px}
 .id-row>small{color:var(--lav);font-family:'Orbitron','Arial Black',Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;font-size:.68rem;font-weight:700}
 .squad-code{display:flex;gap:12px;align-items:center;margin-top:9px;flex-wrap:wrap}
@@ -1124,7 +1129,8 @@ details[open] summary::after{transform:none}
         <input id="fName" name="leader" type="text" placeholder="Squad leader's exact in-game name" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="nameHint">
         <p class="field-hint" id="nameHint">Stylized names with symbols are welcome — type it exactly as it shows in Free Fire.</p></div>
       <div class="field"><label for="fGameId">Squad Leader Game UID / Game ID</label>
-        <input id="fGameId" name="uid" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="15" placeholder="Leader's Game UID number" aria-describedby="gameIdGuide">
+        <input id="fGameId" name="uid" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="15" placeholder="Leader's Game UID number (8–12 digits)" aria-describedby="gameIdGuide uidCheck">
+        <p class="uid-check" id="uidCheck" aria-live="polite" hidden></p>
         <p class="field-hint" id="gameIdGuide"><b>How to find it:</b> Open Free Fire → tap the profile banner at the top-left → copy the UID number shown under the in-game name.</p></div>
       <div class="field"><label for="fPhone">Phone Number</label>
         <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit mobile number" aria-describedby="phoneHint">
@@ -1719,7 +1725,17 @@ function fieldError(input,msg){
     $("#formErr").textContent="";
   });
 });
-$("#fGameId").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,15)});
+$("#fGameId").addEventListener("input",function(){
+  this.value=this.value.replace(/\s/g,"").slice(0,15);
+  var msg=$("#uidCheck"),f=this.closest?this.closest(".field"):null,v=this.value;
+  if(!v){msg.hidden=true;msg.textContent="";msg.className="uid-check";if(f)f.classList.remove("uid-bad","uid-good");return}
+  var ok=/^[0-9]{8,12}$/.test(v);
+  msg.hidden=false;
+  msg.className="uid-check "+(ok?"good":"bad");
+  msg.textContent=ok?"✅ UID format correct — organiser will confirm in game":"❌ UID must be 8–12 numbers only";
+  if(f){f.classList.toggle("uid-good",ok);f.classList.toggle("uid-bad",!ok)}
+  this.setAttribute("aria-invalid",ok?"false":"true");
+});
 $("#fPhone").addEventListener("input",function(){this.value=this.value.replace(/[^\d+\s]/g,"").slice(0,16)});
 
 /* squad logo upload + preview */
@@ -1766,9 +1782,9 @@ $("#joinForm").addEventListener("submit",function(e){
   if(squad.replace(/\s/g,"").length<2){fieldError($("#fSquad"),"Enter your squad name.");return}
   var leader=$("#fName").value.trim();
   if(leader.replace(/\s/g,"").length<2){fieldError($("#fName"),"Enter the squad leader's in-game name — exactly as it shows in Free Fire.");return}
-  var gameId=$("#fGameId").value.replace(/\D/g,"");
+  var gameId=$("#fGameId").value.replace(/\s/g,"");
   if(!gameId){fieldError($("#fGameId"),"Enter the squad leader's Game UID / Game ID — the number under the in-game name on the profile.");return}
-  if(!/^\d{5,15}$/.test(gameId)){fieldError($("#fGameId"),"That Game UID looks too short — check the UID number on the Free Fire profile and try again.");return}
+  if(!/^[0-9]{8,12}$/.test(gameId)){fieldError($("#fGameId"),"❌ UID must be 8–12 numbers only — check the UID on the Free Fire profile and try again.");return}
   var phoneDigits=$("#fPhone").value.replace(/\D/g,"");
   if(phoneDigits.length===12&&phoneDigits.indexOf("91")===0)phoneDigits=phoneDigits.slice(2);
   if(phoneDigits.length===11&&phoneDigits.charAt(0)==="0")phoneDigits=phoneDigits.slice(1);
