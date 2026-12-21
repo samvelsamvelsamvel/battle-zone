@@ -939,6 +939,50 @@ details[open] summary::after{transform:none}
 @media(max-width:520px){.entry-type-cards{grid-template-columns:1fr 1fr;gap:10px}.entry-card b{font-size:1.45rem}}
 @media(prefers-reduced-motion:reduce){.reentry-fx,.reentry-fx::after,.reentry-spark{animation:none!important}}
 </style>
+<style>
+/* ===== white + reddish accents on neon purple base (2026-12-21) ===== */
+:root{--red:#FF2A4D;--red2:#FF6B35;--red-grad:linear-gradient(92deg,#FF2A4D,#FF6B35)}
+/* white: brighter headings, borders, slot numbers */
+.sec-head h2,.tour-card h3,.mode-card h3,.pod h3{color:#fff}
+.glass,.tour-card,.mode-card,.news-card,.comm-card,.guild-card{border-color:rgba(255,255,255,.34)}
+.slot-box strong{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(255,255,255,.45)}
+.slot-status{border-color:rgba(255,255,255,.75);color:#fff}
+.hero-sub b{color:#fff;text-shadow:0 0 14px rgba(255,42,77,.65)}
+/* reddish: prize amounts + prize chips */
+.prize{background:linear-gradient(92deg,#fff 5%,#FF8FA3 45%,#FF2A4D 75%,#FF6B35);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px rgba(255,42,77,.45))}
+.prize-label{color:#FF8FA3}
+.tour-prizes span{border-color:rgba(255,42,77,.65);background:rgba(255,42,77,.16);color:#fff}
+/* reddish: entry fee ticket edge + amount */
+.entry-fee{border-color:#FF2A4D;box-shadow:0 0 22px rgba(255,42,77,.35),0 0 22px rgba(255,255,255,.18)}
+.entry-fee small{color:#C4002E}
+.entry-fee b{color:#8F0020}
+/* reddish: LIVE dot + status + registered badge */
+.live-dot{background:var(--red);box-shadow:0 0 0 0 rgba(255,42,77,.7)}
+.tour-card .status{color:#FF8FA3}
+.slot-box.is-confirmed .slot-status{background:var(--red-grad);color:#fff;border-color:#fff;box-shadow:0 0 16px rgba(255,42,77,.6)}
+.bz-badge.confirmed{background:rgba(255,42,77,.18);color:#FFB3C0;border-color:rgba(255,42,77,.65)}
+/* reddish: section label chips / eyebrows */
+.eyebrow{color:#FFB3C0}
+.eyebrow::before{background:linear-gradient(90deg,#fff,var(--red),var(--primary));box-shadow:0 0 12px rgba(255,42,77,.7)}
+.chip.active{background:linear-gradient(135deg,#C77DFF,#A020F0 55%,#FF2A4D 130%);box-shadow:0 0 24px rgba(255,42,77,.45)}
+/* reddish: ticker highlights (white ticker band kept) */
+.ticker-track span b{color:#D90036}
+/* reddish: hold countdown timer */
+.bz-hold{color:#FF8FA3;border-color:rgba(255,42,77,.7);background:rgba(255,42,77,.08);text-shadow:0 0 16px rgba(255,42,77,.55)}
+/* reddish: reject / danger aligned to accent */
+.bz-no{background:linear-gradient(135deg,#FF2A4D,#FF6B35);box-shadow:0 0 22px rgba(255,42,77,.45)}
+.bz-badge.rejected{background:rgba(255,42,77,.18);color:#FFB3C0;border-color:rgba(255,42,77,.65)}
+/* reddish: re-entry fire card aligned (crimson-orange border/glow) */
+.reentry-fx{background:linear-gradient(rgba(24,4,22,.94),rgba(24,4,22,.94)) padding-box,linear-gradient(120deg,#FF2A4D,#FF6B35,#E040FB,#A020F0,#FF2A4D) border-box;background-size:100% 100%,300% 300%}
+@keyframes reentryGlow{0%,100%{box-shadow:0 0 14px rgba(255,42,77,.55),0 0 30px rgba(255,107,53,.3)}50%{box-shadow:0 0 28px rgba(255,42,77,.9),0 0 54px rgba(255,107,53,.5)}}
+/* hover glows: purple + red edge, white border */
+.tour-card:hover,.mode-card:hover,.news-card:hover,.guild-card:hover{border-color:rgba(255,255,255,.8);box-shadow:0 18px 46px rgba(160,32,240,.42),0 0 26px rgba(255,42,77,.28)}
+.btn-primary:hover{box-shadow:0 0 44px rgba(160,32,240,.85),0 0 30px rgba(255,42,77,.45)}
+.chip:hover{border-color:#FF8FA3}
+.pay-tour:hover,.entry-card:hover{border-color:#FF8FA3}
+.bz-tour-tab.selected{border-color:#fff;box-shadow:0 10px 26px rgba(160,32,240,.35),inset 0 -3px 0 var(--red)}
+@media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
+</style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
