@@ -1374,7 +1374,7 @@ details[open] summary::after{transform:none}
     <div id="bzWaitPanel" hidden>
       <div class="bz-wait-icon" id="bzWaitIcon">⏳</div>
       <h3 id="bzWaitTitle" style="text-align:center">Waiting for organiser confirmation</h3>
-      <p id="bzWaitText" style="text-align:center">Your payment screenshot is with the organiser. This screen updates automatically — you can also tap Check Status.</p>
+      <p id="bzWaitText" style="text-align:center">Organiser auto-notified on Telegram ✅ This screen updates automatically — you can also tap Check Status, or use WhatsApp backup below.</p>
       <div class="bz-summary">
         <div><small>Tournament</small><b id="bzWaitTour">—</b></div>
         <div><small>Slot</small><b id="bzWaitSlot">—</b></div>
@@ -1383,7 +1383,7 @@ details[open] summary::after{transform:none}
       </div>
       <p class="bz-msg" id="bzWaitMsg" role="alert" style="text-align:center"></p>
       <div class="bz-actions">
-        <a class="btn btn-whatsapp" id="bzWhatsAppNotify" href="https://wa.me/917200397278" target="_blank" rel="noopener">💬 Notify Organiser on WhatsApp</a>
+        <a class="btn btn-whatsapp" id="bzWhatsAppNotify" href="https://wa.me/917200397278" target="_blank" rel="noopener">💬 WhatsApp Backup — Notify Organiser</a>
         <button class="btn btn-primary" type="button" id="bzCheckStatus">Check Status</button>
         <button class="btn btn-primary" type="button" id="bzTryAgain" hidden>Try Again</button>
         <a class="btn btn-ghost" href="https://www.instagram.com/_satoru_kaiser_mr_y__/" target="_blank" rel="noopener">Message organiser on Instagram</a>
@@ -2513,6 +2513,10 @@ $("#bzSubmitPay").addEventListener("click",function(){
   rpc("bz_submit_payment",{p_id:mine.id,p_token:mine.token,p_app:$("#bzPayApp").value,p_screenshot:shotData})
   .then(function(){
     mine.stage="waiting";mine.payment_app=$("#bzPayApp").value;saveMine();stopHold();
+    /* Telegram auto-notify organiser (fire-and-forget; WhatsApp stays as backup) */
+    try{fetch(SB_URL+"/functions/v1/bz-telegram-notify",{method:"POST",keepalive:true,
+      headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},
+      body:JSON.stringify({id:mine.id,token:mine.token})}).catch(function(){})}catch(e){}
     showWaiting("pending_approval");openModal();loadSlots(false);startStatusPoll();
   }).catch(function(err){
     var m=$("#bzPayMsg");m.className="bz-msg err";m.textContent=friendly(err);
@@ -2552,7 +2556,7 @@ function showWaiting(status){
     again.hidden=false;check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
   }else{
     icon.textContent="⏳";title.textContent="Waiting for organiser confirmation";
-    text.textContent="Your payment screenshot is with the organiser. This screen updates automatically every 20 seconds — you can also tap Check Status.";
+    text.textContent="Organiser auto-notified on Telegram ✅ This screen updates automatically every 20 seconds — you can also tap Check Status, or use WhatsApp backup below.";
   }
 }
 function checkStatus(manual){
