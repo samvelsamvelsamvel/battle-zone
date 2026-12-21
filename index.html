@@ -723,6 +723,9 @@ summary:active{color:var(--lav)}
 .slot-count{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;border:1px solid rgba(255,255,255,.4);background:rgba(9,6,18,.55);clip-path:var(--clip);white-space:nowrap}
 .slot-count b{color:var(--lav);font-size:1.15rem}
 .slot-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.slot-group-head{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:28px 0 0;padding:10px 14px;border:1px solid rgba(255,255,255,.35);background:rgba(75,0,130,.45);clip-path:var(--clip)}
+.slot-group-head span{color:var(--lav)}
+.slot-group-b .slot-grid{margin-top:14px}
 .slot-box{--c:#a020f0;position:relative;min-height:126px;padding:16px 14px;border:2px solid var(--c);color:#fff;text-align:left;clip-path:var(--clip);overflow:hidden;background:radial-gradient(180px 120px at 15% 0%,rgba(255,255,255,.38),transparent 55%),linear-gradient(155deg,var(--c) 0%,rgba(9,6,18,.9) 82%);transition:transform .25s,filter .25s,border-color .25s}
 .slot-box:hover:not(:disabled){transform:translateY(-5px);filter:drop-shadow(0 14px 22px var(--c))}
 .slot-box:active:not(:disabled){transform:scale(.96)}
@@ -902,9 +905,7 @@ details[open] summary::after{transform:none}
 .pay-fallback p{color:var(--muted);font-weight:600;margin:0}
 .pay-fallback p b{color:#fff}
 .qr-box{margin-top:14px}
-.qr-box summary{cursor:pointer;font-weight:900;color:#fff;padding:12px 14px;border:1px dashed var(--lav);background:rgba(75,0,130,.35);text-align:center;list-style:none}
-.qr-box summary::-webkit-details-marker{display:none}
-.qr-box[open] summary{margin-bottom:12px}
+.qr-title{font-weight:900;color:#fff;padding:12px 14px;border:1px dashed var(--lav);background:rgba(75,0,130,.35);text-align:center;margin:0 0 12px}
 .qr-wrap{display:grid;justify-items:center;gap:10px;padding:16px;background:#fff}
 .qr-wrap canvas{width:min(240px,70vw);height:auto;image-rendering:pixelated}
 .qr-wrap p{color:#24064a;font-weight:800;text-align:center}
@@ -980,7 +981,8 @@ details[open] summary::after{transform:none}
       <button type="button" class="bz-tour-tab" data-bz-tour="cs-headshot" aria-pressed="false">CS Custom Headshot<small>₹30 entry · Slots 01–12</small></button>
     </div>
     <div class="slot-live-row"><button class="btn btn-ghost" type="button" id="slotRefresh">↻ Refresh Slots</button><span class="slot-live-msg" id="slotLiveMsg" aria-live="polite">Loading live slots…</span></div>
-    <div class="slot-grid" id="slotGrid" role="group" aria-label="Choose your squad slot">
+    <p class="slot-group-head" id="slotGroupAHead">Slots <span>01–12</span></p>
+    <div class="slot-grid" id="slotGrid" role="group" aria-label="Choose your squad slot, slots 01 to 12">
         <button type="button" class="slot-box selected" data-slot="1" style="--c:#ff3b5c" aria-pressed="true" aria-label="Select Slot 01"><span class="slot-check" aria-hidden="true">✓</span><small>Slot</small><strong>01</strong><span class="slot-status">Available</span></button>
         <button type="button" class="slot-box" data-slot="2" style="--c:#ff7a1a" aria-pressed="false" aria-label="Select Slot 02"><span class="slot-check" aria-hidden="true">✓</span><small>Slot</small><strong>02</strong><span class="slot-status">Available</span></button>
         <button type="button" class="slot-box" data-slot="3" style="--c:#ffb800" aria-pressed="false" aria-label="Select Slot 03"><span class="slot-check" aria-hidden="true">✓</span><small>Slot</small><strong>03</strong><span class="slot-status">Available</span></button>
@@ -1022,18 +1024,18 @@ details[open] summary::after{transform:none}
       <div class="field"><label for="fSlot">Your Slot</label>
         <div class="slot-picker">
           <select id="fSlot" name="slot">
-            <option value="1" selected>Slot 01</option>
-            <option value="2">Slot 02</option>
-            <option value="3">Slot 03</option>
-            <option value="4">Slot 04</option>
-            <option value="5">Slot 05</option>
-            <option value="6">Slot 06</option>
-            <option value="7">Slot 07</option>
-            <option value="8">Slot 08</option>
-            <option value="9">Slot 09</option>
-            <option value="10">Slot 10</option>
-            <option value="11">Slot 11</option>
-            <option value="12">Slot 12</option>
+              <option value="1" selected>Slot 01</option>
+              <option value="2">Slot 02</option>
+              <option value="3">Slot 03</option>
+              <option value="4">Slot 04</option>
+              <option value="5">Slot 05</option>
+              <option value="6">Slot 06</option>
+              <option value="7">Slot 07</option>
+              <option value="8">Slot 08</option>
+              <option value="9">Slot 09</option>
+              <option value="10">Slot 10</option>
+              <option value="11">Slot 11</option>
+              <option value="12">Slot 12</option>
           </select>
           <span class="slot-chip" id="slotChip" aria-hidden="true">01</span>
         </div>
@@ -1093,10 +1095,10 @@ details[open] summary::after{transform:none}
         <div class="pay-fallback">
           <p class="pay-fallback-title">App not opening? Pay manually</p>
           <p id="payManualText">Open any UPI app, pay <b>₹30</b> to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot after registering.</p>
-          <details class="qr-box"><summary>📷 Show QR to scan</summary>
+          <div class="qr-box"><p class="qr-title">📷 Scan QR to pay</p>
             <div class="qr-wrap"><canvas id="payQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
             <p>Scan with any UPI app · Pay ₹<span id="payQrAmount">30</span> to BATTLE ZONE</p></div>
-          </details>
+          </div>
         </div>
         <div class="pay-actions">
           <a class="btn btn-primary" id="payCta" href="upi://pay?pa=adyaropticalworld8%40okhdfcbank&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR&amp;tn=BR%20Esports%20entry%20fee">Pay ₹30 with Google Pay</a>
@@ -1141,7 +1143,7 @@ details[open] summary::after{transform:none}
   </div>
   <div class="mode-grid">
     <article class="mode-card glass reveal"><div class="num">01</div><h3>BR Esports</h3><p>3 rounds total — Round 1 Bermuda, Round 2 Kalahari, Round 3 Purgatory. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah. ₹300 prize pool, ₹30 entry.</p><small>Rules · No PC Players • 3 Rounds: Bermuda / Kalahari / Purgatory</small></article>
-    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only, 12 slots. Fast 4v4 rounds where only headshots count — pure aim decides every round. Prizes: 1st ₹150, 2nd ₹100, 3rd ₹50. ₹30 entry.</p><small>Rules · No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only</small></article>
+    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only, 12 slots (01–12). Fast 4v4 rounds where only headshots count — pure aim decides every round. Prizes: 1st ₹150, 2nd ₹100, 3rd ₹50. ₹30 entry.</p><small>Rules · No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only</small></article>
   </div>
   <div class="drop-box glass reveal">
     <div><h3>Can't decide where to drop in BR?</h3><p>Let fate pick your landing spot — Kalahari, Purgatory or Bermuda only.</p>
@@ -1265,10 +1267,10 @@ details[open] summary::after{transform:none}
       <div class="pay-fallback">
         <p class="pay-fallback-title">App not opening? Pay manually</p>
         <p id="bzManualText">Open any UPI app, pay the amount above to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot here.</p>
-        <details class="qr-box"><summary>📷 Show QR to scan</summary>
+        <div class="qr-box"><p class="qr-title">📷 Scan QR to pay</p>
           <div class="qr-wrap"><canvas id="bzQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
           <p>Scan with any UPI app · Pay ₹<span id="bzQrAmount">30</span> to BATTLE ZONE</p></div>
-        </details>
+        </div>
       </div>
       <div class="bz-actions">
         <a class="btn btn-primary" id="bzPayBtn" href="#">Pay Now</a>
@@ -1403,7 +1405,7 @@ $$("a",navLinks).forEach(function(a){a.addEventListener("click",function(){navLi
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&navLinks.classList.contains("open")){navLinks.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");burger.focus()}});
 
 /* ticker */
-var ticks=["BR Esports — ₹300 Prize Pool · ₹30 Entry · 3 Rounds: Bermuda, Kalahari, Purgatory","CS Custom Headshot — 1st ₹150 · 2nd ₹100 · 3rd ₹50 · ₹30 Entry · 12 Slots","No PC Players — Fair Gameplay Only","BR Maps — Kalahari, Purgatory & Bermuda Only","Pay Entry via Google Pay · PhonePe · Paytm · UPI","Fresh Season — Leaderboard Open","Esports & Customs Only"];
+var ticks=["BR Esports — ₹300 Prize Pool · ₹30 Entry · 3 Rounds: Bermuda, Kalahari, Purgatory","CS Custom Headshot — 1st ₹150 · 2nd ₹100 · 3rd ₹50 · ₹30 Entry · 24 Slots","No PC Players — Fair Gameplay Only","BR Maps — Kalahari, Purgatory & Bermuda Only","Pay Entry via Google Pay · PhonePe · Paytm · UPI","Fresh Season — Leaderboard Open","Esports & Customs Only"];
 var tickHTML=ticks.concat(ticks).map(function(t){return "<span>"+t.replace("—","<b>—</b>")+"</span>"}).join("");
 $("#ticker").innerHTML=tickHTML;
 
@@ -1437,7 +1439,7 @@ var NEWS=[
  {cat:"esports",tag:"Esports",date:"Pro Circuit",title:"BR Esports — 3 Rounds, ₹300 Prize Pool",img:"__IMG4__",alt:"Top-down Purgatory island map with Moathouse and Brasilia labelled",text:"12 squads, 3 rounds — Bermuda, then Kalahari, then Purgatory. No PC players. Watch the final zone decide everything."},
  {cat:"update",tag:"Update",date:"Map Guide",title:"Purgatory Rotation Guide",img:"__IMG4__",alt:"Purgatory map showing the river, bridges and Moathouse lake",text:"The river splits Purgatory into three fights. Learn the bridge timings from Moathouse to Central and never get caught crossing late."},
  {cat:"event",tag:"Event",date:"Community",title:"Custom Room Nights",img:"__IMG3__",alt:"Squad on a cliff at night",text:"BR custom rooms on Kalahari, Purgatory and Bermuda, plus CS Custom Headshot rooms. Bring your squad and take your slot."},
- {cat:"esports",tag:"Esports",date:"Open Qualifiers",title:"CS Custom Headshot — Slots Open",img:"__IMG2__",alt:"Kalahari map from above with Council Hall and Stone Ridge",text:"Headshot-only Clash Squad custom: 15 rounds, first team to 8 wins. All 12 slots are open, ₹30 entry — 1st ₹150, 2nd ₹100, 3rd ₹50. No PC, fair gameplay."}
+ {cat:"esports",tag:"Esports",date:"Open Qualifiers",title:"CS Custom Headshot — Slots Open",img:"__IMG2__",alt:"Kalahari map from above with Council Hall and Stone Ridge",text:"Headshot-only Clash Squad custom: 15 rounds, first team to 8 wins. All 12 slots (01–12) are open, ₹30 entry — 1st ₹150, 2nd ₹100, 3rd ₹50. No PC, fair gameplay."}
 ];
 function renderNews(f){
   var list=NEWS.filter(function(n){return f==="all"||n.cat===f});
@@ -1530,7 +1532,7 @@ $("#dropBtn").addEventListener("click",function(){
 /* TOURNAMENTS */
 var TOURS=[
  {status:"Registrations Open",name:"BR Esports",prize:"₹300",entry:"₹30",mode:"BR Squad · 3 Rounds",slots:12,taken:0,featured:true,rules:"Rules: No PC Players • Round 1 Bermuda • Round 2 Kalahari • Round 3 Purgatory",text:"3-round BR esports battle across Bermuda, Kalahari and Purgatory — placement + kill points decide the winner. The flagship match for serious squads."},
- {status:"Slots Open",name:"CS Custom Headshot",prize:"₹300",entry:"₹30",mode:"CS Custom · 4v4",slots:12,taken:0,rules:"Rules: No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only",prizes:["1st ₹150","2nd ₹100","3rd ₹50"],text:"Clash Squad custom room, headshot-only, 12 slots. Only headshots count — pure aim, pure nerve, no zone to save you."}
+ {status:"Slots Open",name:"CS Custom Headshot",prize:"₹300",entry:"₹30",mode:"CS Custom · 4v4",slots:12,taken:0,rules:"Rules: No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only",prizes:["1st ₹150","2nd ₹100","3rd ₹50"],text:"Clash Squad custom room, headshot-only, 12 slots (01–12). Only headshots count — pure aim, pure nerve, no zone to save you."}
 ];
 $("#tourGrid").innerHTML=TOURS.map(function(t,i){
   var pct=Math.round(t.taken/t.slots*100);
@@ -1557,7 +1559,7 @@ function renderSlots(){
   var tourKey=$("#fTour")?$("#fTour").value:"squad-showdown";
   var live=(window.__bzSlots&&window.__bzSlots[tourKey])||{};
   function stateOf(n){return live[n]?live[n].status:"open"}
-  if(stateOf(selectedSlot)!=="open"){
+  if(selectedSlot>max||stateOf(selectedSlot)!=="open"){
     var firstOpen=0;
     for(var i=1;i<=max;i++){if(stateOf(i)==="open"){firstOpen=i;break}}
     if(firstOpen)selectedSlot=firstOpen;
@@ -1565,7 +1567,7 @@ function renderSlots(){
   var openCount=0;
   $$(".slot-box").forEach(function(b){
     var n=+b.getAttribute("data-slot"),st=stateOf(n),row=live[n];
-    if(st==="open")openCount++;
+    if(n<=max&&st==="open")openCount++;
     b.disabled=st!=="open";
     b.classList.toggle("is-pending",st==="pending_payment"||st==="pending_approval");
     b.classList.toggle("is-confirmed",st==="confirmed");
@@ -1589,12 +1591,12 @@ function renderSlots(){
   if(sel){
     Array.prototype.forEach.call(sel.options,function(o){
       var n=+o.value,st=stateOf(n);
-      o.disabled=st!=="open";
+      o.disabled=n>max||st!=="open";o.hidden=n>max;
       o.textContent=slotLabel(n)+(st==="confirmed"?" — Registered":(st==="pending_payment"||st==="pending_approval")?" — Pending":"");
     });
     sel.value=String(selectedSlot);
   }
-  var color=SLOT_COLORS[selectedSlot-1];
+  var color=SLOT_COLORS[(selectedSlot-1)%SLOT_COLORS.length];
   var chip=$("#slotChip");
   if(chip){chip.textContent=slotPad(selectedSlot);chip.style.background=color}
   var dot=$("#slotDot");if(dot)dot.style.background=color;
@@ -1603,7 +1605,7 @@ function renderSlots(){
   var count=$("#slotCount");
   if(count)count.innerHTML="<b>"+openCount+"</b> Slot"+(openCount===1?"":"s")+" Open";
   var note=$("#slotNote");
-  if(note)note.textContent="Both tournaments have 12 slots (01–12). Yellow = Pending payment/approval. Registered \u{1F512} = locked with the squad name and logo. Register an open slot to hold it for 15 minutes while you pay.";
+  if(note)note.textContent=(tourKey==="cs-headshot"?"CS Custom Headshot has 12 slots (01–12). ":"BR Esports has 12 slots (01–12). ")+"Yellow = Pending payment/approval. Registered \u{1F512} = locked with the squad name and logo. Register an open slot to hold it for 15 minutes while you pay.";
 }
 window.__bzRenderSlots=renderSlots;
 $$(".slot-box").forEach(function(b){
@@ -2107,7 +2109,7 @@ function render(){
     if(window.__bzDrawQr)window.__bzDrawQr($("#payQr"),"upi://pay"+q);
     cta.removeAttribute("target");cta.removeAttribute("rel");
     cta.textContent="Pay ₹"+t.entry+" with "+a.name;
-    $("#payNote").innerHTML='Tap Pay to open your UPI app with ₹'+t.entry+' filled in. If the app does not open (common on iPhone), use <b>Copy UPI ID</b> or <b>Show QR to scan</b> above and pay manually. To lock a slot, register your squad below first — then pay and upload the payment screenshot on this page for organiser confirmation.';
+    $("#payNote").innerHTML='Tap Pay to open your UPI app with ₹'+t.entry+' filled in. If the app does not open (common on iPhone), use <b>Copy UPI ID</b> or <b>scan the QR code</b> above and pay manually. To lock a slot, register your squad below first — then pay and upload the payment screenshot on this page for organiser confirmation.';
   }else{
     cta.href=IG_URL;cta.target="_blank";cta.rel="noopener";
     cta.textContent="Get Payment Details on Instagram";
@@ -2169,6 +2171,7 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function slotPad(n){return (n<10?"0":"")+n}
+function slotDisplay(tour,slot){return "Slot "+slotPad(slot)}
 function toast(msg){var el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(el._bzT);el._bzT=setTimeout(function(){el.classList.remove("show")},3200)}
 var STARTING="Registration system is starting — please try again in some time.";
 
@@ -2293,7 +2296,7 @@ function fillSummary(){
   if(!mine)return;
   var t=TOURS[mine.tournament]||{name:mine.tournament};
   $("#bzSumTour").textContent=t.name;$("#bzWaitTour").textContent=t.name;
-  $("#bzSumSlot").textContent="Slot "+slotPad(mine.slot);$("#bzWaitSlot").textContent="Slot "+slotPad(mine.slot);
+  $("#bzSumSlot").textContent=slotDisplay(mine.tournament,mine.slot);$("#bzWaitSlot").textContent=slotDisplay(mine.tournament,mine.slot);
   $("#bzSumSquad").textContent=mine.squad||"—";$("#bzWaitSquad").textContent=mine.squad||"—";
   $("#bzSumAmount").textContent="₹"+mine.amount;$("#bzWaitAmount").textContent="₹"+mine.amount;
   updatePayBtn();updateWhatsAppNotify();
@@ -2304,7 +2307,7 @@ function updateWhatsAppNotify(){
   var lines=[
     "🏆 BATTLE ZONE — New Registration",
     "Tournament: "+t.name,
-    "Slot: Slot "+slotPad(mine.slot),
+    "Slot: "+slotDisplay(mine.tournament,mine.slot),
     "Squad: "+(mine.squad||"—"),
     "Leader: "+(mine.leader||"—"),
     "Game UID/ID: "+(mine.uid||"—"),
@@ -2521,7 +2524,7 @@ function adminCard(r,pending){
     :'<figure><figcaption>Payment Screenshot</figcaption><p class="slot-live-msg">No screenshot</p></figure>';
   return '<article class="bz-admin-card" data-admin-id="'+esc(r.id)+'">'+
     '<span class="bz-badge '+esc(r.status)+'">'+(pending?"Pending approval":esc(r.status))+'</span>'+
-    '<h4>'+esc(r.squad_name)+' · Slot '+slotPad(r.slot)+'</h4>'+
+    '<h4>'+esc(r.squad_name)+' · '+slotDisplay(r.tournament,r.slot)+'</h4>'+
     '<div class="bz-admin-meta">'+
     '<span>Tournament<br><b>'+esc(t.name)+'</b></span>'+
     '<span>Leader<br><b>'+esc(r.leader_name)+'</b></span>'+
@@ -2611,7 +2614,7 @@ function approveResult(approved,r){
   $("#bzApproveCard").innerHTML=
     '<div class="bz-approve-result"><div class="big">'+(approved?"✅":"❌")+'</div>'+
     '<h4>'+(approved?"Slot Registered 🔒":"Slot Rejected")+'</h4>'+
-    '<p>'+(r?esc(r.squad_name)+" · Slot "+slotPad(r.slot)+" · "+esc(t.name):"")+'</p>'+
+    '<p>'+(r?esc(r.squad_name)+" · "+slotDisplay(r.tournament,r.slot)+" · "+esc(t.name):"")+'</p>'+
     '<p>'+(approved?"This slot is now locked for everyone on the link.":"The slot is free again for another squad.")+'</p>'+
     '<a class="btn btn-primary" href="https://battle-zone-wine.vercel.app">Back to BATTLE ZONE</a></div>';
 }
