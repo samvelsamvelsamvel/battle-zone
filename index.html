@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="BATTLE ZONE — premium Free Fire esports hub. BR Esports (3 rounds: Bermuda, Kalahari, Purgatory, ₹300 prize pool) and CS Custom Headshot (15 rounds, first to 8 wins, prizes ₹150/₹100/₹50), live slots, leaderboard and community.">
+<meta name="description" content="BATTLE ZONE — premium Free Fire esports hub. BR Esports (3 rounds: Bermuda, Kalahari, Purgatory, ₹400 prize pool) and CS Custom Headshot (15 rounds, first to 8 wins, prizes ₹250/₹150/₹100), live slots, leaderboard and community.">
 <link rel="icon" href="data:,">
 <link rel="preload" as="image" href="__IMG0__" imagesrcset="__IMG1__ 1080w, __IMG0__ 1600w" imagesizes="100vw" fetchpriority="high">
 <title>BATTLE ZONE — Free Fire Esports</title>
@@ -962,7 +962,7 @@ details[open] summary::after{transform:none}
 <section id="tournaments"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">Esports Arena</span>
     <h2>Tournaments</h2>
-    <p>BR Esports — 3 rounds (Bermuda, Kalahari, Purgatory), ₹300 prize pool, ₹30 entry. CS Custom Headshot — 15 rounds, first to 8 wins, headshot only, prizes 1st ₹150 · 2nd ₹100 · 3rd ₹50, ₹30 entry. No PC players in either tournament. Pick your battle, choose your coloured slot and register.</p></div>
+    <p>BR Esports — 3 rounds (Bermuda, Kalahari, Purgatory), ₹400 prize pool, ₹40 entry. CS Custom Headshot — 15 rounds, first to 8 wins, headshot only, prizes 1st ₹250 · 2nd ₹150 · 3rd ₹100, ₹50 entry, ₹70 re-entry. No PC players in either tournament. Pick your battle, choose your coloured slot and register.</p></div>
   <div class="tour-grid" id="tourGrid"></div>
 
 
@@ -977,8 +977,8 @@ details[open] summary::after{transform:none}
       <p class="slot-count" id="slotCount"><b>12</b> Slots Open</p>
     </div>
     <div class="bz-tour-tabs" role="group" aria-label="Choose tournament for slots">
-      <button type="button" class="bz-tour-tab selected" data-bz-tour="squad-showdown" aria-pressed="true">BR Esports<small>₹30 entry · Slots 01–12</small></button>
-      <button type="button" class="bz-tour-tab" data-bz-tour="cs-headshot" aria-pressed="false">CS Custom Headshot<small>₹30 entry · Slots 01–12</small></button>
+      <button type="button" class="bz-tour-tab selected" data-bz-tour="squad-showdown" aria-pressed="true">BR Esports<small>₹40 entry · Slots 01–12</small></button>
+      <button type="button" class="bz-tour-tab" data-bz-tour="cs-headshot" aria-pressed="false">CS Custom Headshot<small>₹50 entry · Re-entry ₹70 · Slots 01–12</small></button>
     </div>
     <div class="slot-live-row"><button class="btn btn-ghost" type="button" id="slotRefresh">↻ Refresh Slots</button><span class="slot-live-msg" id="slotLiveMsg" aria-live="polite">Loading live slots…</span></div>
     <p class="slot-group-head" id="slotGroupAHead">Slots <span>01–12</span></p>
@@ -1018,9 +1018,15 @@ details[open] summary::after{transform:none}
       </ol>
       <div class="field"><label for="fTour">Tournament</label>
         <select id="fTour" name="tournament">
-          <option value="squad-showdown">BR Esports — ₹30 entry</option>
-          <option value="cs-headshot">CS Custom Headshot — ₹30 entry</option>
+          <option value="squad-showdown">BR Esports — ₹40 entry</option>
+          <option value="cs-headshot">CS Custom Headshot — ₹50 entry · ₹70 re-entry</option>
         </select></div>
+      <div class="field" id="fEntryTypeWrap" hidden><label for="fEntryType">Entry Type (CS Custom)</label>
+        <select id="fEntryType" name="entryType">
+          <option value="entry" selected>Entry — ₹50</option>
+          <option value="reentry">Re-entry — ₹70</option>
+        </select>
+        <p class="field-hint">CS Custom Headshot only: choose Entry ₹50 or Re-entry ₹70.</p></div>
       <div class="field"><label for="fSlot">Your Slot</label>
         <div class="slot-picker">
           <select id="fSlot" name="slot">
@@ -1094,15 +1100,15 @@ details[open] summary::after{transform:none}
         </div>
         <div class="pay-fallback">
           <p class="pay-fallback-title">App not opening? Pay manually</p>
-          <p id="payManualText">Open any UPI app, pay <b>₹30</b> to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot after registering.</p>
+          <p id="payManualText">Open any UPI app, pay <b>₹40</b> to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot after registering.</p>
           <div class="qr-box"><p class="qr-title">📷 Scan QR to pay</p>
             <div class="qr-wrap"><canvas id="payQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
-            <p>Scan with any UPI app · Pay ₹<span id="payQrAmount">30</span> to BATTLE ZONE</p></div>
+            <p>Scan with any UPI app · Pay ₹<span id="payQrAmount">40</span> to BATTLE ZONE</p></div>
           </div>
         </div>
         <div class="pay-actions">
-          <a class="btn btn-primary" id="payCta" href="upi://pay?pa=adyaropticalworld8%40okhdfcbank&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR&amp;tn=BR%20Esports%20entry%20fee">Pay ₹30 with Google Pay</a>
-          <a class="btn btn-ghost" id="payGeneric" href="upi://pay?pa=adyaropticalworld8%40okhdfcbank&amp;pn=BATTLE%20ZONE&amp;am=30&amp;cu=INR">Open any UPI app</a>
+          <a class="btn btn-primary" id="payCta" href="upi://pay?pa=adyaropticalworld8%40okhdfcbank&amp;pn=BATTLE%20ZONE&amp;am=40&amp;cu=INR&amp;tn=BR%20Esports%20entry%20fee">Pay ₹40 with Google Pay</a>
+          <a class="btn btn-ghost" id="payGeneric" href="upi://pay?pa=adyaropticalworld8%40okhdfcbank&amp;pn=BATTLE%20ZONE&amp;am=40&amp;cu=INR">Open any UPI app</a>
           <button class="btn btn-ghost" type="button" id="payCopyMsg">Copy Payment Message</button>
         </div>
         <p class="pay-note" id="payNote">Tap Pay to open your app with the amount filled in, or copy the UPI ID and pay manually. To lock a slot, register your squad above first — then pay and upload the payment screenshot on this page.</p>
@@ -1142,8 +1148,8 @@ details[open] summary::after{transform:none}
     </div>
   </div>
   <div class="mode-grid">
-    <article class="mode-card glass reveal"><div class="num">01</div><h3>BR Esports</h3><p>3 rounds total — Round 1 Bermuda, Round 2 Kalahari, Round 3 Purgatory. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah. ₹300 prize pool, ₹30 entry.</p><small>Rules · No PC Players • 3 Rounds: Bermuda / Kalahari / Purgatory</small></article>
-    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only, 12 slots (01–12). Fast 4v4 rounds where only headshots count — pure aim decides every round. Prizes: 1st ₹150, 2nd ₹100, 3rd ₹50. ₹30 entry.</p><small>Rules · No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only</small></article>
+    <article class="mode-card glass reveal"><div class="num">01</div><h3>BR Esports</h3><p>3 rounds total — Round 1 Bermuda, Round 2 Kalahari, Round 3 Purgatory. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah. ₹400 prize pool, ₹40 entry.</p><small>Rules · No PC Players • 3 Rounds: Bermuda / Kalahari / Purgatory</small></article>
+    <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only, 12 slots (01–12). Fast 4v4 rounds where only headshots count — pure aim decides every round. Prizes: 1st ₹250, 2nd ₹150, 3rd ₹100. ₹50 entry · ₹70 re-entry.</p><small>Rules · No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only</small></article>
   </div>
   <div class="drop-box glass reveal">
     <div><h3>Can't decide where to drop in BR?</h3><p>Let fate pick your landing spot — Kalahari, Purgatory or Bermuda only.</p>
@@ -1217,7 +1223,7 @@ details[open] summary::after{transform:none}
   <div class="comm-grid" style="grid-template-columns:1fr">
     <div class="comm-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-template-rows:none">
       <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>Esports Tournaments</h3><p>BR Esports (₹300 prize pool) and CS Custom Headshot (1st ₹150, 2nd ₹100, 3rd ₹50) — ₹30 entry each, no PC players. Register your squad and climb the leaderboard.</p></div></article>
+        <div><h3>Esports Tournaments</h3><p>BR Esports (₹400 prize pool) and CS Custom Headshot (1st ₹250, 2nd ₹150, 3rd ₹100) — BR ₹40 entry, CS ₹50 entry / ₹70 re-entry, no PC players. Register your squad and climb the leaderboard.</p></div></article>
       <article class="comm-card glass reveal"><div class="comm-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#fff"/></svg></div>
         <div><h3>Custom Rooms</h3><p>Custom lobbies — BR on Kalahari, Purgatory and Bermuda only, plus CS Custom Headshot rooms: 15 rounds, first to 8 wins, headshot only.</p></div></article>
     </div>
@@ -1226,12 +1232,12 @@ details[open] summary::after{transform:none}
 
   <div class="faq reveal">
     <h3 class="title">Quick <span class="grad-text">Answers</span></h3>
-    <details><summary>How do I join a tournament?</summary><p>Pick a tournament above — BR Esports or CS Custom Headshot, entry ₹30 per squad, ₹300 prize pool in each — choose an open coloured slot box, then fill the squad registration form (squad name, leader, Game UID / Game ID, phone and squad logo) and tap Register Squad. Your slot is held for 15 minutes: pay the entry fee, upload the payment screenshot on this page, and the organiser confirms your slot here. Yellow Pending slots are being paid/checked, and Registered 🔒 slots are locked.</p></details>
+    <details><summary>How do I join a tournament?</summary><p>Pick a tournament above — BR Esports (₹40 entry, ₹400 prize pool) or CS Custom Headshot (₹50 entry / ₹70 re-entry, ₹500 prize pool) — choose an open coloured slot box, then fill the squad registration form (squad name, leader, Game UID / Game ID, phone and squad logo) and tap Register Squad. Your slot is held for 15 minutes: pay the entry fee, upload the payment screenshot on this page, and the organiser confirms your slot here. Yellow Pending slots are being paid/checked, and Registered 🔒 slots are locked.</p></details>
     <details><summary>How do I pay the entry fee?</summary><p>Register your squad first so your slot is held, then choose your payment app — Google Pay, PhonePe, Paytm, BHIM UPI, Amazon Pay, WhatsApp Pay, FamPay or any other UPI app — and tap Pay. Your app opens with the entry amount and our UPI ID (adyaropticalworld8@okhdfcbank) already filled in; just confirm with your UPI PIN. You can also copy the UPI ID and pay manually. Then upload the payment screenshot on this page and tap “I Have Paid” — the organiser checks it and confirms your slot.</p></details>
     <details><summary>Where is my Game ID?</summary><p>Open Free Fire, tap your profile banner at the top-left of the lobby, and copy the UID number shown under your in-game name. Paste that number into the Game ID field when you create your player card — that is how we find and invite you to the custom room.</p></details>
     <details><summary>BR or CS Custom Headshot — which mode should I play?</summary><p>BR Esports is 3 Battle Royale rounds — Round 1 Bermuda, Round 2 Kalahari, Round 3 Purgatory — best for squad strategy. CS Custom Headshot is a Clash Squad custom room, headshot-only — best for pure aim. No PC players in either tournament.</p></details>
-    <details><summary>How does CS Custom Headshot work?</summary><p>It is a Clash Squad custom room where only headshots count. The match is 15 rounds total, and the first team to win 8 rounds takes the match — so it can finish early at 8–0, or go all the way to a deciding 15th round. CS Custom Headshot has 12 slots (01–12), ₹30 entry. Prizes: 1st ₹150, 2nd ₹100, 3rd ₹50. Rules: no PC players, fair gameplay only.</p></details>
-    <details><summary>What are the BR Esports rules?</summary><p>BR Esports is 3 rounds total: Round 1 on Bermuda, Round 2 on Kalahari and Round 3 on Purgatory. Prize pool ₹300, entry ₹30 per squad, 12 slots. Rules: no PC players — mobile players only, fair gameplay.</p></details>
+    <details><summary>How does CS Custom Headshot work?</summary><p>It is a Clash Squad custom room where only headshots count. The match is 15 rounds total, and the first team to win 8 rounds takes the match — so it can finish early at 8–0, or go all the way to a deciding 15th round. CS Custom Headshot has 12 slots (01–12), ₹50 entry, ₹70 re-entry. Prizes: 1st ₹250, 2nd ₹150, 3rd ₹100. Rules: no PC players, fair gameplay only.</p></details>
+    <details><summary>What are the BR Esports rules?</summary><p>BR Esports is 3 rounds total: Round 1 on Bermuda, Round 2 on Kalahari and Round 3 on Purgatory. Prize pool ₹400, entry ₹40 per squad, 12 slots. Rules: no PC players — mobile players only, fair gameplay.</p></details>
     <details><summary>Kalahari, Purgatory or Bermuda — which map is easier?</summary><p>Bermuda is the classic all-rounder — Peak and Clock Tower for hot drops, edge towns for a calm start. Purgatory's green hills, river and bridges reward patient rotations. Kalahari's open red desert and high ridges reward snipers and smart vehicle play. Beginners usually find Bermuda friendliest.</p></details>
     <details><summary>Where should I land for a safe start?</summary><p>Edge zones like Council Hall on Kalahari, Marbleworks on Purgatory or Rim Nam Village on Bermuda give decent loot with fewer early fights, letting you rotate into the zone with full gear.</p></details>
   </div>
@@ -1269,7 +1275,7 @@ details[open] summary::after{transform:none}
         <p id="bzManualText">Open any UPI app, pay the amount above to <b>BATTLE ZONE</b> on the UPI ID above, then upload the screenshot here.</p>
         <div class="qr-box"><p class="qr-title">📷 Scan QR to pay</p>
           <div class="qr-wrap"><canvas id="bzQr" width="290" height="290" aria-label="UPI payment QR code"></canvas>
-          <p>Scan with any UPI app · Pay ₹<span id="bzQrAmount">30</span> to BATTLE ZONE</p></div>
+          <p>Scan with any UPI app · Pay ₹<span id="bzQrAmount">40</span> to BATTLE ZONE</p></div>
         </div>
       </div>
       <div class="bz-actions">
@@ -1405,7 +1411,7 @@ $$("a",navLinks).forEach(function(a){a.addEventListener("click",function(){navLi
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&navLinks.classList.contains("open")){navLinks.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Open menu");burger.focus()}});
 
 /* ticker */
-var ticks=["BR Esports — ₹300 Prize Pool · ₹30 Entry · 3 Rounds: Bermuda, Kalahari, Purgatory","CS Custom Headshot — 1st ₹150 · 2nd ₹100 · 3rd ₹50 · ₹30 Entry · 24 Slots","No PC Players — Fair Gameplay Only","BR Maps — Kalahari, Purgatory & Bermuda Only","Pay Entry via Google Pay · PhonePe · Paytm · UPI","Fresh Season — Leaderboard Open","Esports & Customs Only"];
+var ticks=["BR Esports — ₹400 Prize Pool · ₹40 Entry · 3 Rounds: Bermuda, Kalahari, Purgatory","CS Custom Headshot — 1st ₹250 · 2nd ₹150 · 3rd ₹100 · ₹50 Entry · Re-entry ₹70 · 12 Slots","No PC Players — Fair Gameplay Only","BR Maps — Kalahari, Purgatory & Bermuda Only","Pay Entry via Google Pay · PhonePe · Paytm · UPI","Fresh Season — Leaderboard Open","Esports & Customs Only"];
 var tickHTML=ticks.concat(ticks).map(function(t){return "<span>"+t.replace("—","<b>—</b>")+"</span>"}).join("");
 $("#ticker").innerHTML=tickHTML;
 
@@ -1436,10 +1442,10 @@ var lastCvW=cv.width,resizeT;addEventListener("resize",function(){clearTimeout(r
 var NEWS=[
  {cat:"update",tag:"Update",date:"Patch Intel",title:"New Season — BR + CS Custom Headshot",img:"__IMG3__",alt:"Squad overlooking neon island",featured:true,text:"A fresh season built around two clear modes only — BR on Kalahari, Purgatory & Bermuda, and CS Custom Headshot: 15 rounds, first to 8 wins, headshot only."},
  {cat:"event",tag:"Event",date:"Map Spotlight",title:"Kalahari Desert Spotlight",img:"__IMG2__",alt:"Top-down Kalahari desert map with Refinery and Bayfront labelled",text:"Red rock, open ridges and the Refinery hot drop. Kalahari takes the spotlight with desert custom rooms for every squad."},
- {cat:"esports",tag:"Esports",date:"Pro Circuit",title:"BR Esports — 3 Rounds, ₹300 Prize Pool",img:"__IMG4__",alt:"Top-down Purgatory island map with Moathouse and Brasilia labelled",text:"12 squads, 3 rounds — Bermuda, then Kalahari, then Purgatory. No PC players. Watch the final zone decide everything."},
+ {cat:"esports",tag:"Esports",date:"Pro Circuit",title:"BR Esports — 3 Rounds, ₹400 Prize Pool",img:"__IMG4__",alt:"Top-down Purgatory island map with Moathouse and Brasilia labelled",text:"12 squads, 3 rounds — Bermuda, then Kalahari, then Purgatory. No PC players. Watch the final zone decide everything."},
  {cat:"update",tag:"Update",date:"Map Guide",title:"Purgatory Rotation Guide",img:"__IMG4__",alt:"Purgatory map showing the river, bridges and Moathouse lake",text:"The river splits Purgatory into three fights. Learn the bridge timings from Moathouse to Central and never get caught crossing late."},
  {cat:"event",tag:"Event",date:"Community",title:"Custom Room Nights",img:"__IMG3__",alt:"Squad on a cliff at night",text:"BR custom rooms on Kalahari, Purgatory and Bermuda, plus CS Custom Headshot rooms. Bring your squad and take your slot."},
- {cat:"esports",tag:"Esports",date:"Open Qualifiers",title:"CS Custom Headshot — Slots Open",img:"__IMG2__",alt:"Kalahari map from above with Council Hall and Stone Ridge",text:"Headshot-only Clash Squad custom: 15 rounds, first team to 8 wins. All 12 slots (01–12) are open, ₹30 entry — 1st ₹150, 2nd ₹100, 3rd ₹50. No PC, fair gameplay."}
+ {cat:"esports",tag:"Esports",date:"Open Qualifiers",title:"CS Custom Headshot — Slots Open",img:"__IMG2__",alt:"Kalahari map from above with Council Hall and Stone Ridge",text:"Headshot-only Clash Squad custom: 15 rounds, first team to 8 wins. All 12 slots (01–12) are open, ₹50 entry / ₹70 re-entry — 1st ₹250, 2nd ₹150, 3rd ₹100. No PC, fair gameplay."}
 ];
 function renderNews(f){
   var list=NEWS.filter(function(n){return f==="all"||n.cat===f});
@@ -1531,8 +1537,8 @@ $("#dropBtn").addEventListener("click",function(){
 
 /* TOURNAMENTS */
 var TOURS=[
- {status:"Registrations Open",name:"BR Esports",prize:"₹300",entry:"₹30",mode:"BR Squad · 3 Rounds",slots:12,taken:0,featured:true,rules:"Rules: No PC Players • Round 1 Bermuda • Round 2 Kalahari • Round 3 Purgatory",text:"3-round BR esports battle across Bermuda, Kalahari and Purgatory — placement + kill points decide the winner. The flagship match for serious squads."},
- {status:"Slots Open",name:"CS Custom Headshot",prize:"₹300",entry:"₹30",mode:"CS Custom · 4v4",slots:12,taken:0,rules:"Rules: No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only",prizes:["1st ₹150","2nd ₹100","3rd ₹50"],text:"Clash Squad custom room, headshot-only, 12 slots (01–12). Only headshots count — pure aim, pure nerve, no zone to save you."}
+ {status:"Registrations Open",name:"BR Esports",prize:"₹400",entry:"₹40",mode:"BR Squad · 3 Rounds",slots:12,taken:0,featured:true,rules:"Rules: No PC Players • Round 1 Bermuda • Round 2 Kalahari • Round 3 Purgatory",text:"3-round BR esports battle across Bermuda, Kalahari and Purgatory — placement + kill points decide the winner. The flagship match for serious squads."},
+ {status:"Slots Open",name:"CS Custom Headshot",prize:"₹500",entry:"₹50",mode:"CS Custom · 4v4",slots:12,taken:0,rules:"Rules: No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only • Re-entry ₹70",prizes:["1st ₹250","2nd ₹150","3rd ₹100"],text:"Clash Squad custom room, headshot-only, 12 slots (01–12). Only headshots count — pure aim, pure nerve, no zone to save you."}
 ];
 $("#tourGrid").innerHTML=TOURS.map(function(t,i){
   var pct=Math.round(t.taken/t.slots*100);
@@ -1697,7 +1703,7 @@ $("#joinForm").addEventListener("submit",function(e){
   if(!logoFile){fieldError($("#fLogo"),"Upload your squad logo file to complete registration.");return}
   $("#formErr").textContent="";
   if(window.__bzCreate){
-    window.__bzCreate({tournament:$("#fTour").value,slot:selectedSlot,squad:squad,leader:leader,uid:gameId,phone:"+91 "+phoneDigits,logoFile:logoFile});
+    window.__bzCreate({tournament:$("#fTour").value,reentry:($("#fTour").value==="cs-headshot"&&$("#fEntryType")&&$("#fEntryType").value==="reentry"),slot:selectedSlot,squad:squad,leader:leader,uid:gameId,phone:"+91 "+phoneDigits,logoFile:logoFile});
   }else{
     $("#formErr").textContent="Registration system is starting — please try again in some time.";
   }
@@ -2057,8 +2063,9 @@ var $=function(s){return document.querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
 var PAY_TOURS=[
- {name:"BR Esports",entry:30},
- {name:"CS Custom Headshot",entry:30}
+ {name:"BR Esports",entry:40},
+ {name:"CS Custom Headshot",entry:50},
+ {name:"CS Custom Headshot — Re-entry",entry:70}
 ];
 var GPAY_MARK='<svg width="27" height="27" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 var WA_MARK='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.3-.7 1.3-.8 1.7-.1l.7 1.2c.2.4.1.8-.2 1.1l-.5.5a6.6 6.6 0 0 0 2.6 2.6l.5-.5c.3-.3.7-.4 1.1-.2l1.2.7c.7.4.6 1.4-.1 1.7-3.4 1.6-8.6-3.6-7-7Z" fill="#fff"/></svg>';
@@ -2163,8 +2170,8 @@ var SB_URL="https://hmjswouaixrerepncvla.supabase.co";
 var SB_KEY="sb_publishable_fMQA8vtx3JRbz0sVKAlN7w_aX2YdHkm";
 var UPI_ID="adyaropticalworld8@okhdfcbank";
 var TOURS={
- "squad-showdown":{name:"BR Esports",entry:30,max:12},
- "cs-headshot":{name:"CS Custom Headshot",entry:30,max:12}
+ "squad-showdown":{name:"BR Esports",entry:40,max:12},
+ "cs-headshot":{name:"CS Custom Headshot",entry:50,max:12}
 };
 var APP_SCHEMES={"Google Pay":"tez://upi/pay","PhonePe":"phonepe://pay","Paytm":"paytmmp://pay"};
 var $=function(s){return document.querySelector(s)};
@@ -2232,6 +2239,7 @@ setInterval(function(){if(!document.hidden)loadSlots(false)},30000);
 /* tournament tabs <-> form select */
 function syncTabs(){
   var cur=$("#fTour")?$("#fTour").value:"squad-showdown";
+  var ew=$("#fEntryTypeWrap");if(ew){ew.hidden=cur!=="cs-headshot";if(cur!=="cs-headshot"&&$("#fEntryType"))$("#fEntryType").value="entry"}
   $$("[data-bz-tour]").forEach(function(b){
     var on=b.getAttribute("data-bz-tour")===cur;
     b.classList.toggle("selected",on);b.setAttribute("aria-pressed",on?"true":"false");
@@ -2298,7 +2306,7 @@ function fillSummary(){
   $("#bzSumTour").textContent=t.name;$("#bzWaitTour").textContent=t.name;
   $("#bzSumSlot").textContent=slotDisplay(mine.tournament,mine.slot);$("#bzWaitSlot").textContent=slotDisplay(mine.tournament,mine.slot);
   $("#bzSumSquad").textContent=mine.squad||"—";$("#bzWaitSquad").textContent=mine.squad||"—";
-  $("#bzSumAmount").textContent="₹"+mine.amount;$("#bzWaitAmount").textContent="₹"+mine.amount;
+  var amtTxt="₹"+mine.amount+((mine.reentry||+mine.amount===70)?" (Re-entry)":"");$("#bzSumAmount").textContent=amtTxt;$("#bzWaitAmount").textContent=amtTxt;
   updatePayBtn();updateWhatsAppNotify();
 }
 function updateWhatsAppNotify(){
@@ -2312,7 +2320,7 @@ function updateWhatsAppNotify(){
     "Leader: "+(mine.leader||"—"),
     "Game UID/ID: "+(mine.uid||"—"),
     "Phone: "+(mine.phone||"—"),
-    "Amount Paid: ₹"+mine.amount,
+    "Amount Paid: ₹"+mine.amount+((mine.reentry||+mine.amount===70)?" (Re-entry)":""),
     "Payment App: "+(mine.payment_app||"UPI"),
     "Registration ID: "+String(mine.id||"").slice(0,8),
     "",
@@ -2325,7 +2333,7 @@ function updatePayBtn(){
   if(!mine)return;
   var app=$("#bzPayApp").value,scheme=window.__bzIsIOS?"upi://pay":(APP_SCHEMES[app]||"upi://pay");
   var t=TOURS[mine.tournament]||{name:"BATTLE ZONE"};
-  var q="?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent("BATTLE ZONE")+"&am="+mine.amount+"&cu=INR&tn="+encodeURIComponent(t.name+" Slot "+slotPad(mine.slot)+" entry fee");
+  var q="?pa="+encodeURIComponent(UPI_ID)+"&pn="+encodeURIComponent("BATTLE ZONE")+"&am="+mine.amount+"&cu=INR&tn="+encodeURIComponent(t.name+" Slot "+slotPad(mine.slot)+((mine.reentry||+mine.amount===70)?" re-entry fee":" entry fee"));
   $("#bzPayBtn").href=scheme+q;
   $("#bzPayBtn").textContent="Pay ₹"+mine.amount+" with "+app;
   var gen=$("#bzGenericBtn");if(gen)gen.href="upi://pay"+q;
@@ -2385,14 +2393,14 @@ window.__bzCreate=function(data){
   compressImage(data.logoFile,650,"Squad logo").then(function(logo){
     return rpc("bz_create_registration",{
       p_tournament:data.tournament,p_slot:data.slot,p_squad:data.squad,
-      p_leader:data.leader,p_uid:data.uid,p_phone:data.phone,p_logo:logo
+      p_leader:data.leader,p_uid:data.uid,p_phone:data.phone,p_logo:logo,p_reentry:!!data.reentry
     });
   }).then(function(rows){
     var r=Array.isArray(rows)?rows[0]:rows;
     if(!r||!r.id)throw new Error("empty");
     mine={id:r.id,token:r.secret_token,tournament:data.tournament,slot:data.slot,
       squad:data.squad,leader:data.leader,uid:data.uid,phone:data.phone,
-      amount:r.amount,expires_at:r.expires_at,stage:"payment"};
+      amount:r.amount,reentry:(data.tournament==="cs-headshot"&&+r.amount===70),expires_at:r.expires_at,stage:"payment"};
     saveMine();shotData=null;$("#bzShot").value="";
     $("#bzShotPreview").classList.remove("show");$("#bzSubmitPay").disabled=true;
     var m=$("#bzPayMsg");m.className="bz-msg";m.textContent="";
@@ -2530,7 +2538,7 @@ function adminCard(r,pending){
     '<span>Leader<br><b>'+esc(r.leader_name)+'</b></span>'+
     '<span>Game UID<br><b>'+esc(r.game_uid)+'</b></span>'+
     '<span>Phone<br><b>'+esc(r.phone)+'</b></span>'+
-    '<span>Amount<br><b>₹'+esc(r.amount)+'</b></span>'+
+    '<span>Amount<br><b>₹'+esc(r.amount)+(+r.amount===70?' (Re-entry)':'')+'</b></span>'+
     '<span>Paid via<br><b>'+esc(r.payment_app||"—")+'</b></span>'+
     '<span>Registered<br><b>'+esc(when)+'</b></span>'+'<span>Registration ID<br><b>'+esc(String(r.id).slice(0,8))+'</b></span></div>'+
     '<div class="bz-admin-imgs">'+logo+shot+'</div>'+
