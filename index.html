@@ -52,6 +52,9 @@ section{padding:96px 0;position:relative}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--lav);box-shadow:0 0 26px rgba(160,32,240,.4)}
 .btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border-color:rgba(37,211,102,.6);box-shadow:0 0 28px rgba(37,211,102,.45)}
 .btn-whatsapp:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(37,211,102,.7)}
+#bzWhatsAppNotify{animation:waPop 1.15s cubic-bezier(.34,1.8,.64,1) infinite;transform-origin:center;will-change:transform,box-shadow}
+@keyframes waPop{0%,100%{transform:scale(1)}18%{transform:scale(1.09) rotate(-1deg)}36%{transform:scale(.97)}54%{transform:scale(1.06) rotate(1deg)}72%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55),0 0 42px rgba(37,211,102,.8)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0),0 0 28px rgba(37,211,102,.45)}}
+@media(prefers-reduced-motion:reduce){#bzWhatsAppNotify{animation:none}}
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);clip-path:var(--clip)}
 .reveal{transform:translateY(16px);transition:transform .7s ease}
 .reveal.in{transform:none}
