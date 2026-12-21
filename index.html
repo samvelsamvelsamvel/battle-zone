@@ -1377,7 +1377,6 @@ details[open] summary::after{transform:none}
       <p class="bz-msg" id="bzWaitMsg" role="alert" style="text-align:center"></p>
       <div class="bz-actions">
         <a class="btn btn-whatsapp" id="bzWhatsAppNotify" href="https://wa.me/917200397278" target="_blank" rel="noopener">💬 Notify Organiser on WhatsApp</a>
-        <button class="btn btn-primary" type="button" id="bzCheckStatus">Check Status</button>
         <button class="btn btn-primary" type="button" id="bzTryAgain" hidden>Try Again</button>
       </div>
     </div>
@@ -2526,20 +2525,20 @@ $("#bzCancelReg").addEventListener("click",function(){
 /* waiting / status */
 function showWaiting(status){
   fillSummary();
-  var icon=$("#bzWaitIcon"),title=$("#bzWaitTitle"),text=$("#bzWaitText"),again=$("#bzTryAgain"),check=$("#bzCheckStatus"),wa=$("#bzWhatsAppNotify");
-  again.hidden=true;check.hidden=false;if(wa)wa.hidden=false;updateWhatsAppNotify();
+  var icon=$("#bzWaitIcon"),title=$("#bzWaitTitle"),text=$("#bzWaitText"),again=$("#bzTryAgain"),wa=$("#bzWhatsAppNotify");
+  again.hidden=true;if(wa)wa.hidden=false;updateWhatsAppNotify();
   if(status==="confirmed"){
     icon.textContent="✅";title.textContent="Slot Confirmed — Registered 🔒";
     text.textContent="Booyah! Your squad slot is confirmed and locked. See you in the room — keep your phone ready for the room ID.";
-    check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
+    if(wa)wa.hidden=true;stopStatusPoll();
   }else if(status==="rejected"){
     icon.textContent="❌";title.textContent="Slot Rejected";
     text.textContent="The organiser could not confirm this payment, so the slot was released. You can register again with a clear payment screenshot.";
-    again.hidden=false;check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
+    again.hidden=false;if(wa)wa.hidden=true;stopStatusPoll();
   }else if(status==="cancelled"||status==="expired"){
     icon.textContent="⏰";title.textContent=status==="cancelled"?"Registration Cancelled":"Hold Expired";
     text.textContent="This registration is no longer active and the slot is open. You can register again.";
-    again.hidden=false;check.hidden=true;if(wa)wa.hidden=true;stopStatusPoll();
+    again.hidden=false;if(wa)wa.hidden=true;stopStatusPoll();
   }else{
     icon.textContent="⏳";title.textContent="Waiting for organiser confirmation";
     text.textContent="Tap Notify Organiser on WhatsApp below so organiser can confirm fast. This screen updates automatically every 20 seconds.";
@@ -2547,7 +2546,6 @@ function showWaiting(status){
 }
 function checkStatus(manual){
   if(!mine)return Promise.resolve();
-  var btn=$("#bzCheckStatus");if(manual){btn.disabled=true;btn.textContent="Checking…"}
   return rpc("bz_my_status",{p_id:mine.id,p_token:mine.token}).then(function(rows){
     var r=Array.isArray(rows)?rows[0]:rows;
     if(!r){showWaiting("expired");return}
@@ -2562,9 +2560,8 @@ function checkStatus(manual){
     loadSlots(false);
   }).catch(function(err){
     if(manual){var m=$("#bzWaitMsg");m.className="bz-msg err";m.textContent=friendly(err)}
-  }).then(function(){if(manual){btn.disabled=false;btn.textContent="Check Status"}});
+  });
 }
-$("#bzCheckStatus").addEventListener("click",function(){checkStatus(true)});
 function startStatusPoll(){stopStatusPoll();statusTimer=setInterval(function(){if(!document.hidden)checkStatus(false)},20000)}
 function stopStatusPoll(){if(statusTimer){clearInterval(statusTimer);statusTimer=null}}
 $("#bzTryAgain").addEventListener("click",function(){
