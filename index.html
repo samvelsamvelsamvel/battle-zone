@@ -2408,6 +2408,7 @@ var APP_SCHEMES={"Google Pay":"tez://upi/pay","PhonePe":"phonepe://pay","Paytm":
 var $=function(s){return document.querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeImgData(v){return (typeof v==="string"&&/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v)&&v.length<=950000)?v:""}
 function slotPad(n){return (n<10?"0":"")+n}
 function slotDisplay(tour,slot){return "Slot "+slotPad(slot)}
 function toast(msg){var el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(el._bzT);el._bzT=setTimeout(function(){el.classList.remove("show")},3200)}
@@ -3051,7 +3052,7 @@ function renderApprove(rows){
   }
   if(r.status==="confirmed"){approveResult(true,r);return}
   if(r.status==="rejected"){approveResult(false,r);return}
-  $("#bzApproveCard").innerHTML=adminCard(r,true);
+  try{$("#bzApproveCard").innerHTML=adminCard(r,true)}catch(e){$("#bzApproveCard").innerHTML='<div class="bz-approve-result"><div class="big">⚠️</div><h4>Could Not Load</h4><p>Please open the full Organiser list to decide this registration.</p><a class="btn btn-primary" href="#admin">Open Organiser List</a></div>';return}
   $$("#bzApproveCard [data-decide]").forEach(function(b){
     b.addEventListener("click",function(){decideApprove(b,r)});
   });
@@ -3093,6 +3094,7 @@ if(approveUnlock)approveUnlock.addEventListener("click",function(){
     msg.textContent="";$("#bzApproveLogin").hidden=true;$("#bzApproveMain").hidden=false;
     loadApprove(rows);
   }).catch(function(err){
+    $("#bzApproveMain").hidden=true;$("#bzApproveLogin").hidden=false;
     msg.className="bz-msg err";
     msg.textContent=String(err&&err.message).indexOf("BZ_BAD_CODE")>-1?"Wrong organiser code. Try again.":friendly(err);
   }).then(function(){btn.disabled=false;btn.textContent="Open"});
