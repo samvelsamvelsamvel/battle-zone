@@ -367,6 +367,37 @@ details[open] summary::after{transform:rotate(180deg)}
 .lb-empty{padding:44px;text-align:center;color:var(--muted)}
 .lb-note{color:var(--dim);font-size:.9rem;margin-top:14px}
 
+
+/* separate BR / CS leaderboards + organiser copy tools */
+.lb-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.lb-tab{flex:1;min-width:160px;padding:16px 18px;background:var(--glass);border:1px solid var(--line);color:#fff;clip-path:var(--clip);cursor:pointer;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:.25s;min-height:60px}
+.lb-tab small{display:block;font-family:inherit;font-size:.68rem;color:var(--lav);letter-spacing:.18em;margin-top:4px}
+.lb-tab.selected{background:linear-gradient(135deg,rgba(160,32,240,.55),rgba(255,42,77,.35));border-color:var(--lav);box-shadow:0 0 28px rgba(160,32,240,.55)}
+.lb-tab:active{transform:scale(.98)}
+.lb-row.lb-squad{grid-template-columns:70px 1fr 110px 110px}
+@media(max-width:640px){.lb-row.lb-squad{grid-template-columns:52px 1fr 84px;padding:15px 16px}.lb-row.lb-squad .hide-m{display:none}}
+.lb-copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bz-copy-sec{margin-top:26px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:18px}
+.bz-copy-sec h4{margin:0 0 6px;text-transform:uppercase}
+.bz-copy-sec .slot-live-msg{margin-bottom:12px}
+.bz-copy-item{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px;border:1px solid rgba(199,125,255,.18);background:rgba(9,6,18,.45);margin-bottom:10px;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.bz-copy-names{min-width:180px;flex:1}
+.bz-copy-names b{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.bz-copy-names span{color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.bz-copy-names small{display:block;color:var(--lav);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.bz-copy-btns{display:flex;gap:8px;flex-wrap:wrap}
+.bz-copy-btn{padding:12px 16px;min-height:48px;border:1px solid var(--lav);background:rgba(75,0,130,.45);color:#fff;font-weight:800;cursor:pointer;clip-path:var(--clip);transition:.2s}
+.bz-copy-btn:active{transform:scale(.96)}
+.bz-copy-btn.leader{background:linear-gradient(135deg,#FF2A4D,#FF6B35);border-color:#FF8FA3}
+.bz-lb-editor{margin-top:26px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 18px}
+.bz-lb-editor summary{padding:18px 0}
+.bz-lb-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;padding-bottom:8px}
+.bz-lb-form .field{margin-bottom:4px}
+.bz-lb-item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid rgba(199,125,255,.18);background:rgba(9,6,18,.45);margin-bottom:10px}
+.bz-lb-item b{overflow-wrap:anywhere}
+.bz-lb-item span{color:var(--muted);font-weight:700}
+@media(prefers-reduced-motion:reduce){.bz-copy-item{animation:none}.lb-tab,.bz-copy-btn{transition:none}}
+
 /* guild leadership */
 .guild-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
 .guild-card{padding:30px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
@@ -1334,18 +1365,23 @@ details[open] summary::after{transform:none}
 <!-- LEADERBOARD -->
 <section id="leaderboard"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">Hall of Legends</span>
-    <h2>Player <span class="grad-text">Leaderboard</span></h2>
-    <p>A fresh season starts now — the board is empty and every top spot is open. Be the first name up here.</p></div>
+    <h2>Squad <span class="grad-text">Leaderboard</span></h2>
+    <p>Separate boards for BR Esports and CS Custom Headshot — updated by the organiser after every match.</p></div>
+  <div class="lb-tabs reveal" role="tablist" aria-label="Leaderboard tournament">
+    <button type="button" class="lb-tab selected" data-lb-tab="squad-showdown" aria-pressed="true">🏆 BR Esports<small>Leaderboard</small></button>
+    <button type="button" class="lb-tab" data-lb-tab="cs-headshot" aria-pressed="false">🔥 CS Custom<small>Leaderboard</small></button>
+  </div>
   <div class="podium" id="podium">
     <div class="pod glass"><div class="rank">#2</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
     <div class="pod glass first"><div class="rank">#1</div><h3>Open Slot</h3><p>First champion goes here</p><p class="pts">— PTS</p></div>
     <div class="pod glass"><div class="rank">#3</div><h3>Open Slot</h3><p>Waiting for a winner</p><p class="pts">— PTS</p></div>
   </div>
   <div class="lb-table glass reveal" id="lbTable">
-    <div class="lb-row head"><span>Rank</span><span>Player</span><span class="hide-m">Kills</span><span class="hide-m">Win Rate</span><span>Points</span></div>
-    <p class="lb-empty">Fresh season — no results yet. Win the first tournament and your name will be the first on this board.</p>
+    <div class="lb-row head lb-squad"><span>Rank</span><span>Squad</span><span class="hide-m">Wins</span><span>Points</span></div>
+    <p class="lb-empty">Loading leaderboard…</p>
   </div>
-  <p class="lb-note">New season just started. Standings will be added after the opening matches.</p>
+  <div class="lb-copy-row"><button type="button" class="btn btn-ghost" id="lbCopyLines">📋 Copy Leaderboard Lines</button></div>
+  <p class="lb-note" id="lbNote">Standings are added after matches. Squad names and points only — leader details stay private with the organiser.</p>
 </div></section>
 
 <!-- COMMUNITY -->
@@ -1496,6 +1532,35 @@ details[open] summary::after{transform:none}
         <span class="slot-live-msg" id="bzAdminCount"></span>
       </div>
       <p class="bz-msg" id="bzAdminListMsg" role="alert"></p>
+      <div class="bz-copy-sec">
+        <h4>📋 Copy Squad + Leader Names</h4>
+        <p class="slot-live-msg">Tap Copy Leader or Copy Squad — paste anywhere. Leader names are organiser-only, never public.</p>
+        <h4 style="margin-top:16px">🏆 BR Esports Squads</h4>
+        <div id="bzCopyBR"><p class="slot-live-msg">Loading…</p></div>
+        <h4 style="margin-top:20px">🔥 CS Custom Squads</h4>
+        <div id="bzCopyCS"><p class="slot-live-msg">Loading…</p></div>
+      </div>
+      <details class="bz-lb-editor" id="bzLbEditor">
+        <summary>🏆 Update Leaderboard (BR / CS separate)</summary>
+        <p class="slot-live-msg" id="bzLbEditorMsg">Pick tournament, tap a squad name to fill it, type points / wins / position, tap Save. Public board updates for everyone.</p>
+        <div class="bz-lb-form">
+          <div class="field"><label for="bzLbTour">Tournament</label>
+            <select id="bzLbTour"><option value="squad-showdown">BR Esports</option><option value="cs-headshot">CS Custom Headshot</option></select></div>
+          <div class="field"><label for="bzLbSquad">Squad Name</label>
+            <input id="bzLbSquad" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Exact squad name"></div>
+          <div class="field"><label for="bzLbPoints">Points</label>
+            <input id="bzLbPoints" type="number" min="0" max="100000" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="bzLbWins">Wins</label>
+            <input id="bzLbWins" type="number" min="0" max="10000" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="bzLbPos">Position (optional)</label>
+            <input id="bzLbPos" type="number" min="1" max="100" inputmode="numeric" placeholder="1"></div>
+        </div>
+        <div class="bz-actions" style="padding-bottom:16px">
+          <button class="btn btn-primary" type="button" id="bzLbSave">Save to Leaderboard</button>
+          <button class="btn btn-ghost" type="button" id="bzLbCopyLines">📋 Copy Leaderboard Lines</button>
+        </div>
+        <div id="bzLbAdminList" style="padding-bottom:16px"></div>
+      </details>
       <h4 style="margin-top:20px;text-transform:uppercase">Waiting for your decision</h4>
       <div id="bzAdminPending"></div>
       <h4 style="margin-top:28px;text-transform:uppercase">Recent confirmed / rejected</h4>
@@ -2682,6 +2747,178 @@ if(mine&&mine.id&&mine.token&&location.hash.indexOf("#approve/")!==0){
 }
 loadSlots(false);
 
+
+/* ---------- leaderboards: public BR/CS + organiser copy/editor ---------- */
+var lbRows=[],lbTour="squad-showdown",lbLoaded=false,lbSqlMissing=false;
+var adminSquads=[];
+function copyText(txt,label){
+  function done(){toast("📋 Copied "+(label||"")+": "+txt)}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("Copy failed — long-press the name to copy")}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  }else fallback();
+}
+function lbSorted(tour){
+  return lbRows.filter(function(r){return r.tournament===tour}).slice().sort(function(a,b){
+    var pa=a.position==null?999:+a.position,pb=b.position==null?999:+b.position;
+    if(pa!==pb)return pa-pb;
+    if(+b.points!==+a.points)return +b.points-+a.points;
+    if(+b.wins!==+a.wins)return +b.wins-+a.wins;
+    return String(a.squad_name).localeCompare(String(b.squad_name));
+  });
+}
+function renderLeaderboard(){
+  var rows=lbSorted(lbTour),t=TOURS[lbTour];
+  $$("[data-lb-tab]").forEach(function(b){
+    var on=b.getAttribute("data-lb-tab")===lbTour;
+    b.classList.toggle("selected",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  var pod=$("#podium");
+  if(pod){
+    var order=[1,0,2],labels=["Waiting for a winner","First champion goes here","Waiting for a winner"];
+    pod.innerHTML=order.map(function(idx,i){
+      var r=rows[idx];
+      return '<div class="pod glass'+(idx===0?" first":"")+'"><div class="rank">#'+(idx+1)+'</div><h3>'+
+        esc(r?r.squad_name:"Open Slot")+'</h3><p>'+esc(r?t.name:labels[i])+'</p><p class="pts">'+
+        (r?esc(r.points)+" PTS":"— PTS")+'</p></div>';
+    }).join("");
+  }
+  var tbl=$("#lbTable");
+  if(tbl){
+    var head='<div class="lb-row head lb-squad"><span>Rank</span><span>Squad</span><span class="hide-m">Wins</span><span>Points</span></div>';
+    tbl.innerHTML=head+(rows.length?rows.map(function(r,i){
+      return '<div class="lb-row lb-squad"><span class="pos">#'+esc(r.position||(i+1))+'</span>'+
+        '<span class="player">'+esc(r.squad_name)+'</span>'+
+        '<span class="num hide-m">'+esc(r.wins)+'</span>'+
+        '<span class="num">'+esc(r.points)+' PTS</span></div>';
+    }).join(""):'<p class="lb-empty">Fresh season — no '+esc(t.name)+' results yet. Standings appear here after the first match.</p>');
+  }
+  var note=$("#lbNote");
+  if(note&&lbSqlMissing)note.textContent="Leaderboard is being set up — standings will appear here soon.";
+  renderLbAdminList();
+}
+function loadLeaderboard(){
+  return rpc("bz_get_leaderboard",{}).then(function(rows){
+    lbRows=rows||[];lbLoaded=true;lbSqlMissing=false;renderLeaderboard();
+  }).catch(function(){
+    lbRows=[];lbLoaded=true;lbSqlMissing=true;renderLeaderboard();
+  });
+}
+$$("[data-lb-tab]").forEach(function(b){
+  b.addEventListener("click",function(){lbTour=b.getAttribute("data-lb-tab");renderLeaderboard()});
+});
+function leaderboardLines(tour){
+  var rows=lbSorted(tour),t=TOURS[tour];
+  if(!rows.length)return "🏆 BATTLE ZONE — "+t.name+" Leaderboard\nNo results yet.";
+  return "🏆 BATTLE ZONE — "+t.name+" Leaderboard\n"+rows.map(function(r,i){
+    return "#"+(r.position||(i+1))+" "+r.squad_name+" — "+r.points+" pts · "+r.wins+" wins";
+  }).join("\n");
+}
+var lbCopyBtn=$("#lbCopyLines");
+if(lbCopyBtn)lbCopyBtn.addEventListener("click",function(){copyText(leaderboardLines(lbTour),"leaderboard")});
+
+/* organiser copy lists (leader names: admin only, after code) */
+function copyItem(r){
+  return '<div class="bz-copy-item"><div class="bz-copy-names"><small>'+slotDisplay(r.tournament,r.slot)+
+    (r.status==="pending_approval"?" · Pending":" · Registered 🔒")+'</small><b>'+esc(r.squad_name)+'</b>'+
+    '<span>Leader: '+esc(r.leader_name)+'</span></div>'+
+    '<div class="bz-copy-btns">'+
+    '<button type="button" class="bz-copy-btn leader" data-copy-leader="'+esc(r.leader_name)+'">📋 Copy Leader</button>'+
+    '<button type="button" class="bz-copy-btn" data-copy-squad="'+esc(r.squad_name)+'">📋 Copy Squad</button>'+
+    '<button type="button" class="bz-copy-btn" data-lb-fill="'+esc(r.squad_name)+'" data-lb-tour="'+esc(r.tournament)+'">🏆 Leaderboard</button>'+
+    '</div></div>';
+}
+function renderCopyLists(){
+  [["squad-showdown","#bzCopyBR"],["cs-headshot","#bzCopyCS"]].forEach(function(pair){
+    var el=$(pair[1]);if(!el)return;
+    var rows=adminSquads.filter(function(r){return r.tournament===pair[0]});
+    el.innerHTML=rows.length?rows.map(copyItem).join(""):
+      '<p class="slot-live-msg">No confirmed squads yet in '+esc(TOURS[pair[0]].name)+'.</p>';
+  });
+  $$("[data-copy-leader]").forEach(function(b){b.addEventListener("click",function(){copyText(b.getAttribute("data-copy-leader"),"leader")})});
+  $$("[data-copy-squad]").forEach(function(b){b.addEventListener("click",function(){copyText(b.getAttribute("data-copy-squad"),"squad")})});
+  $$("[data-lb-fill]").forEach(function(b){b.addEventListener("click",function(){
+    $("#bzLbTour").value=b.getAttribute("data-lb-tour");
+    $("#bzLbSquad").value=b.getAttribute("data-lb-fill");
+    var ex=lbRows.filter(function(r){return r.tournament===b.getAttribute("data-lb-tour")&&
+      String(r.squad_name).toLowerCase()===String(b.getAttribute("data-lb-fill")).toLowerCase()})[0];
+    $("#bzLbPoints").value=ex?ex.points:"";$("#bzLbWins").value=ex?ex.wins:"";$("#bzLbPos").value=ex&&ex.position?ex.position:"";
+    var ed=$("#bzLbEditor");if(ed){ed.open=true;ed.scrollIntoView({behavior:"smooth",block:"start"})}
+    renderLbAdminList();
+    toast("🏆 Squad filled — type points, tap Save");
+  })});
+}
+function loadAdminSquads(fallbackRows){
+  if(!adminCode)return Promise.resolve();
+  return rpc("bz_admin_squads",{p_code:adminCode}).then(function(rows){
+    adminSquads=rows||[];renderCopyLists();
+  }).catch(function(){
+    /* leaderboard SQL not run yet: copy from the approvals list already loaded */
+    adminSquads=(fallbackRows||[]).filter(function(r){
+      return r.status==="confirmed"||r.status==="pending_approval";
+    }).map(function(r){return{tournament:r.tournament,slot:r.slot,squad_name:r.squad_name,leader_name:r.leader_name,status:r.status}});
+    renderCopyLists();
+    var m=$("#bzLbEditorMsg");
+    if(m)m.textContent="⚠️ One-time setup left: run the leaderboard SQL in Supabase (Alyaa will guide you). Copy buttons work now; Save works after that SQL.";
+  });
+}
+/* organiser leaderboard editor */
+function renderLbAdminList(){
+  var el=$("#bzLbAdminList");if(!el)return;
+  var tourEl=$("#bzLbTour");var tour=tourEl?tourEl.value:"squad-showdown";
+  var rows=lbSorted(tour);
+  el.innerHTML=rows.length?rows.map(function(r,i){
+    return '<div class="bz-lb-item"><div><b>#'+esc(r.position||(i+1))+" "+esc(r.squad_name)+'</b> <span>· '+esc(r.points)+' pts · '+esc(r.wins)+' wins</span></div>'+
+      '<div class="bz-copy-btns"><button type="button" class="bz-copy-btn" data-lb-edit="'+esc(r.squad_name)+'">Edit</button>'+
+      '<button type="button" class="bz-copy-btn" data-lb-del="'+esc(r.squad_name)+'">Delete</button></div></div>';
+  }).join(""):'<p class="slot-live-msg">No '+esc(TOURS[tour].name)+' leaderboard rows yet.</p>';
+  $$("[data-lb-edit]",el).forEach(function(b){b.addEventListener("click",function(){
+    var r=lbRows.filter(function(x){return x.tournament===tour&&x.squad_name===b.getAttribute("data-lb-edit")})[0];
+    if(!r)return;
+    $("#bzLbSquad").value=r.squad_name;$("#bzLbPoints").value=r.points;
+    $("#bzLbWins").value=r.wins;$("#bzLbPos").value=r.position||"";
+    toast("✏️ Editing "+r.squad_name);
+  })});
+  $$("[data-lb-del]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!adminCode)return;
+    b.disabled=true;b.textContent="Deleting…";
+    rpc("bz_admin_leaderboard_delete",{p_code:adminCode,p_tournament:tour,p_squad:b.getAttribute("data-lb-del")})
+    .then(function(){toast("🗑️ Removed from leaderboard");return loadLeaderboard()})
+    .catch(function(err){toast(friendly(err,"Could not delete — leaderboard SQL may not be run yet."));b.disabled=false;b.textContent="Delete"});
+  })});
+}
+var lbTourSel=$("#bzLbTour");
+if(lbTourSel)lbTourSel.addEventListener("change",renderLbAdminList);
+var lbSave=$("#bzLbSave");
+if(lbSave)lbSave.addEventListener("click",function(){
+  if(!adminCode){toast("Enter organiser code first");return}
+  var squad=$("#bzLbSquad").value.trim();
+  if(squad.length<1){toast("Type squad name first");return}
+  var pos=$("#bzLbPos").value.trim();
+  lbSave.disabled=true;lbSave.textContent="Saving…";
+  rpc("bz_admin_leaderboard_upsert",{p_code:adminCode,p_tournament:$("#bzLbTour").value,p_squad:squad,
+    p_points:parseInt($("#bzLbPoints").value,10)||0,p_wins:parseInt($("#bzLbWins").value,10)||0,
+    p_position:pos?parseInt(pos,10):null})
+  .then(function(){
+    toast("🏆 Leaderboard saved — "+squad);
+    lbTour=$("#bzLbTour").value;
+    return loadLeaderboard();
+  }).catch(function(err){
+    toast(friendly(err,"Could not save — run the leaderboard SQL in Supabase first, then try again."));
+  }).then(function(){lbSave.disabled=false;lbSave.textContent="Save to Leaderboard"});
+});
+var lbAdminCopy=$("#bzLbCopyLines");
+if(lbAdminCopy)lbAdminCopy.addEventListener("click",function(){
+  copyText(leaderboardLines($("#bzLbTour").value),"leaderboard");
+});
+loadLeaderboard();
+setInterval(function(){if(!document.hidden)loadLeaderboard()},60000);
+
 /* ---------- organiser admin ---------- */
 var adminCode="";
 try{sessionStorage.removeItem("bz_admin_code")}catch(e){} /* organiser code kept in memory only */
@@ -2730,6 +2967,7 @@ function loadAdmin(){
     $("#bzAdminRecent").innerHTML=recent.length?recent.map(function(r){return adminCard(r,false)}).join(""):'<p class="slot-live-msg">Nothing decided in the last 7 days.</p>';
     $("#bzAdminCount").textContent=pending.length+" waiting · "+recent.length+" recent";
     msg.textContent="";
+    loadAdminSquads(rows);loadLeaderboard();
     $$("#bzAdminPending [data-decide]").forEach(function(b){
       b.addEventListener("click",function(){decide(b)});
     });
@@ -2755,6 +2993,7 @@ function decide(btn){
 function lockAdmin(){
   adminCode="";try{sessionStorage.removeItem("bz_admin_code")}catch(e){}
   $("#bzAdminMain").hidden=true;$("#bzAdminLogin").hidden=false;$("#bzAdminCode").value="";
+  adminSquads=[];renderCopyLists();
 }
 $("#bzAdminUnlock").addEventListener("click",function(){
   var code=$("#bzAdminCode").value.trim(),msg=$("#bzAdminMsg");
