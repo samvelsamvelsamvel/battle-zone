@@ -61,6 +61,7 @@ section{padding:96px 0;position:relative}
 .btn-ghost:hover{transform:translateY(-3px);border-color:var(--lav);box-shadow:0 0 26px rgba(160,32,240,.4)}
 .btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border-color:rgba(37,211,102,.6);box-shadow:0 0 28px rgba(37,211,102,.45)}
 .btn-whatsapp:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(37,211,102,.7)}
+#bzWhatsAppNotify[hidden],#bzTryAgain[hidden]{display:none!important}
 #bzWhatsAppNotify{animation:waBounce 1.05s cubic-bezier(.34,1.8,.64,1) infinite;transform-origin:center bottom;will-change:transform,box-shadow}
 @keyframes waBounce{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.6),0 0 34px rgba(37,211,102,.75)}30%{transform:translateY(-12px) scale(1.06)}48%{transform:translateY(2px) scale(.96,1.04)}62%{transform:translateY(-6px) scale(1.03)}78%{transform:translateY(0) scale(1);box-shadow:0 0 0 22px rgba(37,211,102,0),0 0 28px rgba(37,211,102,.45)}}
 @media(prefers-reduced-motion:reduce){#bzWhatsAppNotify{animation:none}}
@@ -2443,13 +2444,15 @@ var mine=null,holdTimer=null,statusTimer=null,shotData=null,busy=false;
 function saveMine(){try{if(mine)localStorage.setItem(STORE,JSON.stringify(mine));else localStorage.removeItem(STORE)}catch(e){}}
 function loadMine(){try{var v=localStorage.getItem(STORE);return v?JSON.parse(v):null}catch(e){return null}}
 function clearMine(){mine=null;saveMine();stopHold();stopStatusPoll()}
+function isFinalStage(s){return s==="rejected"||s==="cancelled"||s==="expired"}
 
 var modal=$("#bzModal");
 function openModal(){$("#bzPayPanel").hidden=!(mine&&mine.stage==="payment");$("#bzWaitPanel").hidden=!!(mine&&mine.stage==="payment");modal.classList.add("show");document.body.style.overflow="hidden"}
 function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
 $("#bzClose").addEventListener("click",function(){
   closeModal();
-  if(mine&&mine.stage==="payment")toast("Slot held until the timer ends — reopen this page to finish paying.");
+  if(mine&&isFinalStage(mine.stage))clearMine();
+  else if(mine&&mine.stage==="payment")toast("Slot held until the timer ends — reopen this page to finish paying.");
 });
 modal.addEventListener("click",function(e){if(e.target===modal)$("#bzClose").click()});
 
@@ -2620,7 +2623,8 @@ function checkStatus(manual){
   if(!mine)return Promise.resolve();
   return rpc("bz_my_status",{p_id:mine.id,p_token:mine.token}).then(function(rows){
     var r=Array.isArray(rows)?rows[0]:rows;
-    if(!r){showWaiting("expired");return}
+    if(!r){mine.stage="expired";saveMine();showWaiting("expired");openModal();loadSlots(false);return}
+    var prevStage=mine.stage;
     mine.tournament=r.tournament;mine.slot=r.slot;mine.squad=r.squad_name;mine.amount=r.amount;
     if(r.status==="confirmed"||r.status==="rejected"||r.status==="cancelled")mine.stage=r.status;
     else if(r.status==="pending_payment")mine.stage="payment";
@@ -2628,7 +2632,7 @@ function checkStatus(manual){
     saveMine();
     var m=$("#bzWaitMsg");m.className="bz-msg";m.textContent="";
     if(mine.stage==="payment"){fillSummary();openModal();startHold()}
-    else{showWaiting(r.status);if(modal.classList.contains("show"))openModal()}
+    else{showWaiting(r.status);if(modal.classList.contains("show")||(prevStage!==mine.stage&&(mine.stage==="confirmed"||isFinalStage(mine.stage))))openModal()}
     loadSlots(false);
   }).catch(function(err){
     if(manual){var m=$("#bzWaitMsg");m.className="bz-msg err";m.textContent=friendly(err)}
@@ -2644,7 +2648,10 @@ $("#bzTryAgain").addEventListener("click",function(){
 /* restore on reopen */
 mine=loadMine();
 if(mine&&mine.id&&mine.token&&location.hash.indexOf("#approve/")!==0){
-  if(mine.stage==="payment"){
+  if(isFinalStage(mine.stage)){
+    /* Rejected/cancelled/expired was already shown once — clear silently so it never pops up again on reload. */
+    clearMine();
+  }else if(mine.stage==="payment"){
     if(mine.expires_at&&new Date(mine.expires_at).getTime()>Date.now()){
       fillSummary();openModal();startHold();
     }else{clearMine();toast("Your earlier payment hold expired — register again to hold a slot.")}
