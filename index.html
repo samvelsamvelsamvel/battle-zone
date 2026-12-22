@@ -105,6 +105,8 @@ section{padding:96px 0;position:relative}
 .csb-panel.reveal.in .csb-anim{animation:csbUp .65s ease both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes csbUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:560px){.csb-pairs{grid-template-columns:1fr}.csb-split{grid-template-columns:1fr 1fr;gap:8px}.csb-box{font-size:.85rem;padding:12px 4px}}
+.csb-case{text-align:center;font-family:'Orbitron','Arial Black',Arial,sans-serif;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:26px auto 4px;padding:12px;border:1px solid rgba(255,42,77,.7);background:linear-gradient(135deg,rgba(255,42,77,.2),rgba(160,32,240,.2));clip-path:var(--clip);text-shadow:0 0 16px rgba(255,42,77,.7)}
+.csb-case.green{border-color:rgba(34,197,94,.75);background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(160,32,240,.18));text-shadow:0 0 16px rgba(34,197,94,.7)}
 @media(prefers-reduced-motion:reduce){.csb-vs,.csb-arrow,.csb-reentry,.csb-reentry::after{animation:none}.csb-panel.reveal.in .csb-anim{animation:none}}
 
 /* nav */
@@ -1135,15 +1137,16 @@ details[open] summary::after{transform:none}
   <div class="csb-panel glass reveal" id="cs-bracket">
     <div class="csb-head"><span class="eyebrow">CS Custom Headshot</span>
       <h3>Match Plan — <span class="grad-text">Bracket</span></h3></div>
-    <p class="csb-flow">12 SQUADS &rarr; SEMI 4 &rarr; FINAL</p>
+    <p class="csb-flow">12 SQUADS &rarr; SEMI 4 <span style="color:#FF8FA3">or</span> FINAL 3</p>
     <p class="csb-sub">1 slot = 4 members &middot; 1 match = squad vs squad &middot; headshot only, first to 8</p>
     <p class="csb-stage">Quarter Final &middot; 12 Squads &middot; 6 Matches</p>
     <div class="csb-pairs"><div class="csb-pair csb-anim" style="--i:0"><div class="csb-box">SQUAD 01<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 02<small>4 members</small></div></div><div class="csb-pair csb-anim" style="--i:1"><div class="csb-box">SQUAD 03<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 04<small>4 members</small></div></div><div class="csb-pair csb-anim" style="--i:2"><div class="csb-box">SQUAD 05<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 06<small>4 members</small></div></div><div class="csb-pair csb-anim" style="--i:3"><div class="csb-box">SQUAD 07<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 08<small>4 members</small></div></div><div class="csb-pair csb-anim" style="--i:4"><div class="csb-box">SQUAD 09<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 10<small>4 members</small></div></div><div class="csb-pair csb-anim" style="--i:5"><div class="csb-box">SQUAD 11<small>4 members</small></div><span class="csb-vs">VS</span><div class="csb-box">SQUAD 12<small>4 members</small></div></div></div>
     <div class="csb-arrow" aria-hidden="true">&darr;&nbsp;&nbsp;&darr;</div>
     <div class="csb-split">
-      <div class="csb-box csb-win csb-anim" style="--i:6"><b>&#9989; WINNERS</b><br>Best 3 winners by score<br>go to Semi Final &darr;</div>
-      <div class="csb-box csb-lose csb-anim" style="--i:7"><b>&#10060; LOSERS</b><br>Re-entry &#8377;70 &middot; quarter losers only<br>Best 1 re-entry goes to Semi &darr;</div>
+      <div class="csb-box csb-win csb-anim" style="--i:6"><b>&#9989; WINNERS</b><br>Best 3 winners by score<br>go to Semi / Final &darr;</div>
+      <div class="csb-box csb-lose csb-anim" style="--i:7"><b>&#10060; LOSERS</b><br>Re-entry &#8377;70 &middot; quarter losers only<br>If paid, best 1 goes to Semi &darr;</div>
     </div>
+    <p class="csb-case csb-anim" style="--i:8">&#128293; Case 1 &middot; If anyone pays re-entry &rarr; Semi 4</p>
     <p class="csb-merge">3 WINNERS + 1 RE-ENTRY = 4</p>
     <div class="csb-arrow" aria-hidden="true">&darr;</div>
     <p class="csb-stage sky">Semi Final &middot; Totally 4 Squads</p>
@@ -1156,10 +1159,20 @@ details[open] summary::after{transform:none}
       <div class="csb-box csb-gold csb-anim" style="--i:10"><b>&#127942; GRAND FINAL</b><br>2 semi winners<br>1st &#8377;250 &middot; 2nd &#8377;150</div>
       <div class="csb-box csb-bronze csb-anim" style="--i:11"><b>&#129353; 3RD PLACE MATCH</b><br>2 semi losers<br>3rd &#8377;100</div>
     </div>
+    <p class="csb-case green csb-anim" style="--i:12">&#9989; Case 2 &middot; If nobody pays re-entry &rarr; Final 3</p>
+    <div class="csb-arrow" aria-hidden="true">&darr;</div>
+    <p class="csb-stage gold">Final &middot; 3 Squads &middot; Round-Robin</p>
+    <div class="csb-pairs">
+      <div class="csb-pair csb-anim" style="--i:13"><div class="csb-box csb-gold">FINAL A</div><span class="csb-vs">VS</span><div class="csb-box csb-gold">FINAL B</div></div>
+      <div class="csb-pair csb-anim" style="--i:14"><div class="csb-box csb-gold">FINAL B</div><span class="csb-vs">VS</span><div class="csb-box csb-gold">FINAL C</div></div>
+      <div class="csb-pair csb-anim" style="--i:15"><div class="csb-box csb-gold">FINAL C</div><span class="csb-vs">VS</span><div class="csb-box csb-gold">FINAL A</div></div>
+    </div>
+    <div class="csb-arrow" aria-hidden="true">&darr;</div>
+    <div class="csb-box csb-gold csb-anim" style="--i:16"><b>&#127942; MOST WINS = CHAMPION</b><br>1st &#8377;250 &middot; 2nd &#8377;150 &middot; 3rd &#8377;100</div>
     <div class="csb-rules">
       <p><b>Best 3 winners:</b> ranked by score — 8&ndash;2 beats 8&ndash;6.</p>
-      <p><b>Re-entry &#8377;70:</b> quarter losers only. If more than 1 squad re-enters, they play each other — best 1 goes to Semi.</p>
-      <p><b>No re-entry?</b> The 4th best winner goes to Semi instead.</p>
+      <p><b>&#128293; Re-entry paid (&#8377;70, quarter losers only):</b> Semi Final with totally 4 squads — A vs B, C vs Re-entry D. If more than 1 squad re-enters, they play each other — best 1 goes to Semi.</p>
+      <p><b>&#9989; No re-entry paid:</b> no Semi 4. Final is 3 squads round-robin — A vs B, B vs C, C vs A. Most wins is champion: 1st &#8377;250 &middot; 2nd &#8377;150 &middot; 3rd &#8377;100.</p>
     </div>
   </div>
 
