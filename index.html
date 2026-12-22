@@ -280,9 +280,7 @@ header.scrolled{background:rgba(9,6,18,.94);box-shadow:0 10px 34px rgba(75,0,130
 #tourGrid .tour-card.featured{animation:cardIn .65s cubic-bezier(.16,.84,.24,1) backwards,glowBreathe 3.2s ease-in-out .75s infinite}
 @keyframes glowBreathe{50%{box-shadow:0 0 46px rgba(160,32,240,.55)}}
 .player-card{background-size:220% 220%;animation:pop .45s cubic-bezier(.2,1.4,.4,1),zoneFlow 5s ease-in-out infinite alternate}
-.drop-result.spinning{animation:dropFlicker .09s linear infinite alternate}
 @keyframes dropFlicker{from{opacity:.45;transform:translateY(2px)}to{opacity:1;transform:none}}
-.drop-result.locked{animation:chipPop .5s cubic-bezier(.2,1.6,.4,1)}
 details[open] p{animation:faqIn .45s cubic-bezier(.16,.84,.24,1) backwards}
 @keyframes faqIn{from{opacity:0;transform:translateY(-8px)}}
 summary::after{transition:transform .35s}
@@ -317,10 +315,6 @@ details[open] summary::after{transform:rotate(180deg)}
 .mode-card h3{font-size:1.1rem;text-transform:uppercase;margin:10px 0 8px}
 .mode-card p{color:var(--muted);font-size:.98rem}
 .mode-card small{display:inline-block;margin-top:14px;color:var(--lav);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}
-.drop-box{margin-top:28px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.drop-box h3{font-size:1.25rem;text-transform:uppercase}
-.drop-box p{color:var(--muted)}
-.drop-result{font-family:'Orbitron','Arial Black',Arial,sans-serif;font-size:clamp(1.2rem,3.4vw,1.9rem);font-weight:800;text-transform:uppercase;color:var(--lav);text-shadow:0 0 24px rgba(160,32,240,.7);min-height:1.3em}
 
 /* tournaments */
 .tour-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:980px;margin-inline:auto}
@@ -521,7 +515,6 @@ footer{border-top:1px solid var(--line);background:rgba(9,6,18,.85);padding:70px
 #maps::before,#leaderboard::before,#community::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.5) 0 10px,transparent 10px 20px);opacity:.35;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 footer{position:relative;background-image:var(--dots),var(--hatch);background-size:26px 26px,auto;border-top-color:var(--white-line)}
 footer::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.9) 0 9px,rgba(199,125,255,.5) 9px 18px);opacity:.8}
-.drop-box{background-image:var(--hatch-strong),radial-gradient(560px 240px at 100% 0%,rgba(255,255,255,.16),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
 .comm-ico{background-image:var(--hatch-strong),var(--grad)}
 .socials a{background-image:var(--hatch);border-color:var(--white-line)}
 details{background-image:var(--hatch)}
@@ -1326,11 +1319,6 @@ details[open] summary::after{transform:none}
     <article class="mode-card glass reveal"><div class="num">01</div><h3>BR Esports</h3><p>3 rounds total — Round 1 Bermuda, Round 2 Kalahari, Round 3 Purgatory. Loot fast, rotate with the shrinking zone and be the last squad standing for the Booyah. ₹400 prize pool, ₹40 entry.</p><small>Rules · No PC Players • 3 Rounds: Bermuda / Kalahari / Purgatory</small></article>
     <article class="mode-card glass reveal"><div class="num">02</div><h3>CS Custom Headshot</h3><p>Clash Squad custom room, headshot-only, 12 slots (01–12). Fast 4v4 rounds where only headshots count — pure aim decides every round. Prizes: 1st ₹250, 2nd ₹150, 3rd ₹100. ₹50 entry · ₹70 re-entry.</p><small>Rules · No PC • Fair Gameplay • 15 Rounds • First to 8 Wins • Headshot Only</small></article>
   </div>
-  <div class="drop-box glass reveal">
-    <div><h3>Can't decide where to drop in BR?</h3><p>Let fate pick your landing spot — Kalahari, Purgatory or Bermuda only.</p>
-    <p class="drop-result" id="dropResult" aria-live="polite">Ready when you are</p></div>
-    <button class="btn btn-primary" id="dropBtn" type="button">Random Drop</button>
-  </div>
 </div></section>
 
 <!-- LEADERBOARD -->
@@ -1686,18 +1674,6 @@ $$("[data-map]").forEach(function(b){b.addEventListener("click",function(){
 })});
 renderMap("kalahari");
 
-/* random drop */
-var dropNames=[];Object.keys(MAPS).forEach(function(k){MAPS[k].locations.forEach(function(l){dropNames.push(l+" · "+MAPS[k].name)})});
-var spinning=false;
-$("#dropBtn").addEventListener("click",function(){
-  if(spinning)return;spinning=true;
-  var out=$("#dropResult"),n=0;
-  out.classList.remove("locked");out.classList.add("spinning");
-  var iv=setInterval(function(){
-    out.textContent=dropNames[Math.floor(Math.random()*dropNames.length)];
-    if(++n>14){clearInterval(iv);spinning=false;out.classList.remove("spinning");out.classList.add("locked");toast("Drop locked: "+out.textContent)}
-  },90);
-});
 
 /* TOURNAMENTS */
 var TOURS=[
@@ -2051,7 +2027,6 @@ document.addEventListener("pointerdown",function(e){
 (function(){
 "use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var SEL=".news-card,.tour-card,.mode-card,.pod,.comm-card,.guild-card,.map-box,.map-info,.drop-box";
 var live=new Set();
 var pointer={card:null,x:0,y:0,active:false};
 
