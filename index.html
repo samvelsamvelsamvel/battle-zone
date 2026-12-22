@@ -1035,6 +1035,14 @@ details[open] summary::after{transform:none}
 .bz-tour-tab.selected{border-color:#fff;box-shadow:0 10px 26px rgba(160,32,240,.35),inset 0 -3px 0 var(--red)}
 @media(prefers-reduced-motion:reduce){.live-dot{animation:none}}
 </style>
+<style>
+/* spatial/3D restored: hero HUD frame drifts + corners pulse (performance layer had switched these off) */
+.hero-spatial{animation:spHeroDrift 5s ease-in-out infinite alternate}
+.hero-spatial b,.sp-frame b{animation:spCorner 2.6s ease-in-out infinite}
+.hero-spatial b:nth-child(2){animation-delay:.65s}.hero-spatial b:nth-child(3){animation-delay:1.3s}.hero-spatial b:nth-child(4){animation-delay:1.95s}
+@keyframes spHeroDrift{from{transform:translate3d(-7px,5px,0) scale(.994) rotate(-.25deg)}to{transform:translate3d(7px,-5px,0) scale(1.006) rotate(.25deg)}}
+@media(prefers-reduced-motion:reduce){.hero-spatial,.hero-spatial b,.sp-frame b{animation:none}}
+</style>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"></div>
@@ -2028,6 +2036,7 @@ document.addEventListener("pointerdown",function(e){
 (function(){
 "use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SEL=".tour-card,.news-card,.mode-card,.pod,.comm-card,.guild-card,.map-box,.map-info";
 var live=new Set();
 var pointer={card:null,x:0,y:0,active:false};
 
@@ -2141,12 +2150,14 @@ function loop(now){
     if(pointer.active&&pointer.card===card){
       tPx=clamp((pointer.x-(g.left-scrollX))/g.w-.5,-.5,.5);
       tPy=clamp((pointer.y-top)/g.h-.5,-.5,.5);
-      tRx=-tPy*11;tRy=tPx*13;tLift=1;
+      tRx=-tPy*14;tRy=tPx*16;tLift=1;
     }else{
       var offset=clamp(((top+g.h/2)-vh/2)/(vh/2),-1,1);
-      tRx=offset*4.6+Math.cos(now/1900+st.phase)*1.4;
-      tRy=Math.sin(now/1600+st.phase)*2.4;
-      tPx=0;tPy=0;tLift=0;
+      tRx=offset*7+Math.cos(now/1500+st.phase)*2.4;
+      tRy=Math.sin(now/1300+st.phase)*4.6;
+      tPx=Math.sin(now/1300+st.phase)*.38;
+      tPy=Math.cos(now/1500+st.phase)*.30+offset*.18;
+      tLift=.35;
     }
     var k=pointer.active&&pointer.card===card?.16:.08;
     st.rx+=(tRx-st.rx)*k;st.ry+=(tRy-st.ry)*k;
