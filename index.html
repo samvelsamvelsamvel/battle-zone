@@ -102,11 +102,10 @@ section{padding:96px 0;position:relative}
 .csb-bronze{border-color:rgba(251,146,60,.8);background:rgba(251,146,60,.1)}
 .csb-rules{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:1.02rem;display:grid;gap:6px}
 .csb-rules b{color:#fff}
-.csb-panel.reveal .csb-anim{opacity:0}
 .csb-panel.reveal.in .csb-anim{animation:csbUp .65s ease both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes csbUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:560px){.csb-pairs{grid-template-columns:1fr}.csb-split{grid-template-columns:1fr 1fr;gap:8px}.csb-box{font-size:.85rem;padding:12px 4px}}
-@media(prefers-reduced-motion:reduce){.csb-vs,.csb-arrow,.csb-reentry,.csb-reentry::after{animation:none}.csb-panel.reveal .csb-anim{opacity:1}.csb-panel.reveal.in .csb-anim{animation:none}}
+@media(prefers-reduced-motion:reduce){.csb-vs,.csb-arrow,.csb-reentry,.csb-reentry::after{animation:none}.csb-panel.reveal.in .csb-anim{animation:none}}
 
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(9,6,18,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(199,125,255,.22)}
